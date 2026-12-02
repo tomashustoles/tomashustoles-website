@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Tomáš Hustoles · Product, UI and brand designer">
+<meta property="og:description" content="Product, UI and brand designer at SAP Fioneer. Berlin · Prague · Paris.">
+<meta property="og:image" content="img/eh-hero-4x3.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D7261E'/%3E%3C/svg%3E">
+<title>Tomáš Hustoles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tomáš Hustoles, product, UI and brand designer at SAP Fioneer. Prague, Berlin, Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: TH Design System v1.2. 12-col on one strict left edge, max 1200. Timetable rows, one red. */
+:root{
+  --bg:#FFFFFF; --surface-2:#F2F2F2; --ink:#0A0A0A; --ink-2:#6B6B6B; --ink-3:#BDBDBD;
+  --line:#E0E0E0; --accent:#D7261E; --on-accent:#FFFFFF; --signal-go:#0E9F7E; --focus:#0A0A0A;
+  --glass-fill:rgba(242,242,242,.78); --glass-edge:rgba(10,10,10,.06); --glass-hi:rgba(255,255,255,.9); --glass-lo:rgba(255,255,255,.25);
+  --glass-sheen:rgba(255,255,255,.55); --glass-sheen-2:rgba(255,255,255,.18); --glass-line:rgba(10,10,10,.10);
+  --dot:rgba(10,10,10,.16);
+  --font-sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+  --font-web:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface-2:#141414; --ink:#F5F5F5; --ink-2:#8E8E8E; --ink-3:#3A3A3A;
+  --line:#262626; --accent:#FF453A; --on-accent:#000000; --signal-go:#63E6BE; --focus:#F5F5F5;
+  --glass-fill:rgba(40,40,40,.32); --glass-edge:rgba(255,255,255,.14); --glass-hi:rgba(255,255,255,.28); --glass-lo:rgba(255,255,255,.06);
+  --glass-sheen:rgba(255,255,255,.14); --glass-sheen-2:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.10);
+  --dot:rgba(245,245,245,.16);
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface-2:#141414; --ink:#F5F5F5; --ink-2:#8E8E8E; --ink-3:#3A3A3A;
+  --line:#262626; --accent:#FF453A; --on-accent:#000000; --signal-go:#63E6BE; --focus:#F5F5F5;
+  --glass-fill:rgba(40,40,40,.32); --glass-edge:rgba(255,255,255,.14); --glass-hi:rgba(255,255,255,.28); --glass-lo:rgba(255,255,255,.06);
+  --glass-sheen:rgba(255,255,255,.14); --glass-sheen-2:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.10);
+  --dot:rgba(245,245,245,.16);
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-web);font-size:17px;line-height:24px;
+  font-feature-settings:"tnum","cv11","ss01";-webkit-font-smoothing:antialiased;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* type */
+.title{font-size:40px;line-height:44px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.heading{font-size:24px;line-height:28px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.value{font-weight:700;font-variant-numeric:tabular-nums}
+.label{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.caption{font-size:12px;line-height:16px;color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.mono{font-family:var(--font-mono);font-size:13px}
+.prose{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+
+/* header: the one glass surface */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-block:12px}
+.bar-in{display:flex;align-items:center;gap:16px;border-radius:9999px;padding:8px 8px 8px 20px}
+.mark{font-weight:700;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.mark span{color:var(--ink-2);margin-left:4px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.bar nav a:first-child{margin-left:auto}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:9999px;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+.tbtn{flex:none;width:32px;height:32px;border:0;border-radius:9999px;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tbtn:hover{color:var(--ink);background:var(--glass-line)}
+.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tbtn .i-moon{display:none}
+:root[data-dark] .tbtn .i-sun{display:none}:root[data-dark] .tbtn .i-moon{display:block}
+.glass{position:relative;isolation:isolate;background:var(--glass-fill);
+  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.04);backdrop-filter:blur(28px) saturate(190%) brightness(1.04);
+  border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),inset 0 0 0 .5px var(--glass-edge)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(135deg,var(--glass-sheen) 0%,transparent 38%,transparent 70%,var(--glass-sheen-2) 100%)}
+@media (prefers-reduced-transparency: reduce){.glass{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.glass::before{display:none}}
+
+/* shared structure */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.section{padding-block:64px 0;display:flex;flex-direction:column;gap:32px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row > :last-child{text-align:right}
+.row > :first-child{flex:none}
+.row a{font-weight:700;text-underline-offset:4px;text-decoration-thickness:1px}
+.bullet{width:32px;height:32px;border-radius:9999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none;text-decoration:none}
+.bullet.cur{background:var(--accent);color:var(--on-accent)}
+.dot-red{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:8px}
+.dots{background-image:radial-gradient(var(--dot) 1.5px,transparent 1.6px);background-size:16px 16px}
+.btn{display:inline-flex;align-items:center;font-size:17px;font-weight:600;height:48px;padding:0 24px;border-radius:9999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .2s ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.link{font-weight:700;text-underline-offset:4px;text-decoration-thickness:1px}
+.ph{font-family:var(--font-mono);font-size:13px;line-height:18px;color:var(--ink);border:1px dashed var(--ink-2);padding:1px 6px;border-radius:4px;white-space:normal}
+.shot{background:var(--surface-2);border-radius:16px;overflow:hidden}
+.shot img{width:100%}
+figcaption{margin-top:8px}
+
+/* cover */
+.cover{padding-block:48px 16px;align-items:end}
+.cover-words{grid-column:1/7;display:flex;flex-direction:column;gap:24px;min-width:0}
+.name{font-size:clamp(64px,10vw,128px);line-height:.88;font-weight:700;letter-spacing:-.045em;font-family:var(--font-sans)}
+.claim{font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.01em;max-width:22ch;text-wrap:balance}
+.claim span{color:var(--ink-2);font-weight:400}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px}
+.meta div{display:flex;flex-direction:column;gap:4px}
+.stage{grid-column:7/13;position:relative;height:520px;border-radius:24px;overflow:hidden;background:var(--surface-2);min-width:0}
+.stage .hero-me{position:absolute;right:-2%;top:2%;width:min(78%,500px);height:auto;display:block}
+.stage .panel{position:absolute;left:24px;bottom:24px;width:min(300px,calc(100% - 48px));border-radius:24px;padding:16px 24px;display:flex;flex-direction:column;gap:4px}
+.panel .row{padding:9px 0;border-bottom-color:var(--glass-line)}
+.panel .row:last-child{border-bottom:0}
+:root:not([data-dark]) .stage .glass{--glass-fill:rgba(255,255,255,.4);--glass-edge:rgba(255,255,255,.6)}
+
+/* work */
+.index .row{font-size:20px;line-height:28px;padding:14px 0;text-decoration:none}
+.index .row:hover .nm{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.index .nm{display:flex;gap:16px;align-items:center;font-weight:700}
+.index .bullet{width:28px;height:28px;font-size:15px}
+.index .sc{color:var(--ink-2);font-size:15px}
+.proj{align-items:start;padding-top:48px}
+.proj .shot{grid-column:1/8}
+.proj .txt{grid-column:9/13;display:flex;flex-direction:column;gap:20px;min-width:0}
+.proj .txt .top{display:flex;gap:12px;align-items:center}
+.proj .rows{font-size:15px;line-height:20px}
+.proj .rows .row{padding:10px 0}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.app{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
+.app img{width:72px;height:72px;border-radius:16px;border:1px solid var(--line)}
+.app b{font-size:17px;line-height:22px}
+.app:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.also{grid-column:1/-1}
+
+/* photography and 3D */
+.sub{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.tiles{display:grid;gap:16px}
+.t3{grid-template-columns:repeat(3,1fr)}
+.t4{grid-template-columns:repeat(4,1fr)}
+.tiles figure{background:var(--surface-2);border-radius:16px;overflow:hidden;min-width:0}
+.tiles img,.tiles video{display:block;width:100%;height:100%;object-fit:cover}
+.tile43{aspect-ratio:4/3}.tile34{aspect-ratio:3/4}.tile45{aspect-ratio:4/5}
+@media (max-width:900px){.t3{grid-template-columns:repeat(2,1fr)}.t4{grid-template-columns:repeat(2,1fr)}.t3 .tile43:first-child{grid-column:1/-1}.t3 .tile34:last-child{display:none}}
+
+/* about */
+.about-l{grid-column:1/6;display:flex;flex-direction:column;gap:24px;min-width:0}
+.about-r{grid-column:7/13;display:flex;flex-direction:column;gap:24px;min-width:0}
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px}
+.princ > div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.princ p{color:var(--ink-2)}
+.xp .row > :first-child{width:120px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.xp .row{justify-content:flex-start}
+.xp .row > :last-child{text-align:left;flex:1}
+
+/* contact */
+.contact{padding-block:64px 32px}
+.contact-in{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:center}
+.contact .l{grid-column:1/8;display:flex;flex-direction:column;gap:24px;min-width:0}
+.contact .r{grid-column:9/13;min-width:0}
+.email{font-size:clamp(28px,5vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.03em;word-break:break-all;user-select:all}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.toast{font-size:13px;color:var(--ink-2);min-height:16px}
+footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px}
+
+/* case study */
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink-2);font-size:15px;padding-top:32px}
+.back:hover{color:var(--ink)}
+.cs-cover{padding-block:24px 32px;align-items:end}
+.cs-cover .w{grid-column:1/8;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cs-cover .m{grid-column:9/13;min-width:0}
+.route{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:32px}
+.route a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding-right:12px}
+.route a .bullet{width:24px;height:24px;font-size:13px;letter-spacing:0}
+.route a:hover{color:var(--ink)}
+.cs{padding-top:64px;align-items:start}
+.cs > .k{grid-column:1/4;display:flex;gap:12px;align-items:center;position:relative}
+.cs > .c{grid-column:4/13;display:flex;flex-direction:column;gap:32px;min-width:0}
+.prob{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prob > div{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:12px}
+.prob p{color:var(--ink-2)}
+.dec{display:flex;flex-direction:column;gap:16px;padding-top:32px;border-top:1px solid var(--line)}
+.dec:first-child{border-top:0;padding-top:0}
+.dec .tr{border-left:2px solid var(--ink);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gal .wide{grid-column:1/-1}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.phones .shot{border-radius:16px}
+.me-tile{background:var(--surface-2);border-radius:24px;padding:24px 32px 16px;display:flex;flex-direction:column;gap:8px}
+.portrait{margin:0 auto 0 -8px;width:min(280px,80%)}
+.portrait img{width:100%}
+.me-tile .rows .row{border-bottom-color:var(--glass-line)}
+@media (max-width:560px){.phones{grid-template-columns:repeat(3,1fr)}.phones .shot:nth-child(n+4){display:none}}
+.prod .row{align-items:flex-start}
+.prod .row > :first-child{width:220px;font-weight:700}
+.prod .row > :last-child{flex:1;text-align:left;color:var(--ink-2)}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:24px;margin-top:64px}
+
+/* photos index (bento) and galleries (masonry) */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:16px}
+.btile{display:flex;flex-direction:column;gap:8px;text-decoration:none;min-width:0;min-height:0}
+.btile .bimg{flex:1;min-height:0;border-radius:16px;overflow:hidden;background:var(--surface-2)}
+.btile img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out}
+.btile:hover img{transform:scale(1.02)}
+.btile .bcap{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.btile:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.b22{grid-column:span 2;grid-row:span 2}.b21{grid-column:span 2}.b11{grid-column:span 1}
+.gal-head{display:flex;flex-direction:column;gap:12px;padding-block:24px 32px}
+.masonry{columns:3;column-gap:16px}
+.masonry figure{break-inside:avoid;margin:0 0 16px;border-radius:16px;overflow:hidden;background:var(--surface-2)}
+.masonry img,.masonry video{display:block;width:100%;height:auto}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}.b22{grid-column:span 2}.b21{grid-column:span 2}.masonry{columns:2}}
+@media (max-width:560px){.bento{grid-auto-rows:160px}.b11{grid-column:span 1}.masonry{columns:1}}
+
+[data-view]{display:none}
+[data-view].on{display:block}
+.fade{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:.4;transform:scale(.995)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .cover-words,.stage,.proj .shot,.proj .txt,.about-l,.about-r,.contact .l,.contact .r,.cs-cover .w,.cs-cover .m,.cs > .k,.cs > .c{grid-column:1/-1}
+  .stage{height:380px}
+  .apps{grid-template-columns:repeat(3,1fr)}
+  .princ,.prob{grid-template-columns:1fr}
+  .meta{grid-template-columns:repeat(2,auto)}
+  .cs{gap:16px}
+}
+@media (max-width:560px){
+  .title{font-size:32px;line-height:36px}
+  .claim{font-size:20px;line-height:26px}
+  .mark span{display:none}
+  .bar-in{padding-left:16px;gap:8px}
+  .bar nav{gap:0}
+  .bar nav a{padding:8px 6px;font-size:12px;letter-spacing:.04em}
+  .apps{grid-template-columns:repeat(2,1fr)}
+  .pair,.gal{grid-template-columns:1fr}
+  .index .sc{display:none}
+  .prod .row{flex-direction:column;gap:4px}
+  .prod .row > :first-child{width:auto}
+  .xp .row > :first-child{width:88px}
+  .stage{height:320px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="bar-in glass">
+      <a class="mark" href="#top">Tomáš<span>Hustoles</span></a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a><a href="#apps">Apps</a><a href="#visual">3D</a><a href="#about">About</a><a href="#photography">Photos</a><a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="tbtn" id="thbtn" aria-label="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<main class="wrap" data-view="home" id="top">
+
+  <section class="grid cover">
+    <div class="cover-words">
+      <span class="label">Portfolio · 2026</span>
+      <h1 class="name">Tomáš<br>Hustoles</h1>
+      <p class="claim">Product, UI and brand designer. <span>I design banking and insurance software at SAP Fioneer.</span></p>
+      <div class="meta">
+        <div><span class="label">Currently</span><span class="value">SAP Fioneer</span></div>
+        <div><span class="label">Based</span><span class="value">Berlin · Prague · Paris</span></div>
+        <div><span class="label">Local time</span><span class="value" id="clock">CET</span></div>
+      </div>
+    </div>
+    <div class="stage dots" id="stage">
+      <img class="hero-me" src="img/me.png" width="720" height="720" alt="Portrait of Tomáš Hustoles, black and white, in front of a black circle">
+      <div class="glass panel">
+        <div class="rows">
+          <div class="row"><span>Designing since</span><span class="value">2012</span></div>
+          <div class="row"><span>Fintech</span><span class="value">9 years</span></div>
+          <div class="row"><span>Apps on the App Store</span><span class="value">5</span></div>
+          <div class="row"><span>Status</span><span class="value"><i class="dot-red"></i>Open to talk</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="sh"><h2 class="label">Selected work</h2><span class="caption">5 projects · 2014 to now</span></div>
+
+    <div class="rows index">
+      <a class="row" href="#fioneer"><span class="nm"><span class="bullet">1</span>SAP Fioneer</span><span class="sc">Product + brand · 2021–now</span></a>
+      <a class="row" href="#commerzbank"><span class="nm"><span class="bullet">2</span>Neugelb · Commerzbank</span><span class="sc">Banking apps · 2017–2021</span></a>
+      <a class="row" href="#storyous"><span class="nm"><span class="bullet">3</span>Storyous</span><span class="sc">Point of sale · 2014–2016</span></a>
+      <a class="row" href="#yes"><span class="nm"><span class="bullet">4</span>YesPojištění</span><span class="sc">Insurance brand + app</span></a>
+      <a class="row" href="#random"><span class="nm"><span class="bullet">5</span>Random Sandwich Bistro</span><span class="sc">Brand identity · 2021</span></a>
+    </div>
+
+    <article class="grid proj" id="p-fioneer">
+      <a class="shot" href="#fioneer"><img src="img/eh-hero-4x3.jpg?v=2" width="1095" height="821" alt="Fioneer Engagement Hub overview screen in SAP Fiori"></a>
+      <div class="txt">
+        <div class="top"><span class="bullet">1</span><span class="label">2021–now · Senior Product Designer</span></div>
+        <h3 class="title">SAP Fioneer</h3>
+        <p>Fiori apps for banks, insurers and finance teams, and the brand they ship under: the guidelines and the new sapfioneer.com.</p>
+        <div class="rows">
+          <div class="row"><span>Banking</span><span class="value">Digital Banking · Card Management · Collateral</span></div>
+          <div class="row"><span>Insurance</span><span class="value">Engagement Hub</span></div>
+          <div class="row"><span>Finance</span><span class="value">Cloud Accounting Subledger</span></div>
+          <div class="row"><span>Brand</span><span class="value">Guidelines · website</span></div>
+        </div>
+        <div><a class="btn" href="#fioneer">Read case study</a></div>
+      </div>
+    </article>
+
+    <article class="grid proj" id="p-commerzbank">
+      <a class="shot" href="#commerzbank"><img src="img/neugelb.jpg" width="1600" height="1200" loading="lazy" alt="Banking app on a phone showing a subscriptions insight"></a>
+      <div class="txt">
+        <div class="top"><span class="bullet">2</span><span class="label">2017–2021 · Senior Product Designer</span></div>
+        <h3 class="title">Neugelb · Commerzbank</h3>
+        <p>Four years at Commerzbank's digital agency in Berlin on the bank's customer portal and mobile app, and on Oro, a fintech neobank.</p>
+        <div class="rows">
+          <div class="row"><span>Web</span><span class="value">Commerzbank Portal</span></div>
+          <div class="row"><span>Mobile</span><span class="value">Commerzbank app</span></div>
+          <div class="row"><span>Neobank</span><span class="value">Oro</span></div>
+        </div>
+        <div><a class="btn" href="#commerzbank">Read case study</a></div>
+      </div>
+    </article>
+
+    <article class="grid proj" id="p-storyous">
+      <a class="shot" href="#storyous"><img src="img/storyous.jpg" width="1600" height="1200" loading="lazy" alt="Storyous point-of-sale tablet on a café counter with a receipt printer"></a>
+      <div class="txt">
+        <div class="top"><span class="bullet">3</span><span class="label">2014–2016 · First designer</span></div>
+        <h3 class="title">Storyous</h3>
+        <p>I joined the startup as its first designer. With a small team we built everything it needed: the tablet point-of-sale app, back-office data views, iOS and Android apps, marketing sites and the brand. More than 2,000 restaurant and café owners used it.</p>
+        <div class="rows">
+          <div class="row"><span>Product</span><span class="value">POS · back office · mobile</span></div>
+          <div class="row"><span>Brand</span><span class="value">Identity · marketing sites</span></div>
+        </div>
+        <div><a class="btn" href="#storyous">Read case study</a></div>
+      </div>
+    </article>
+
+    <article class="grid proj" id="p-yes">
+      <a class="shot" href="#yes"><img src="img/yes.jpg" width="1600" height="1200" loading="lazy" alt="YesPojištění travel insurance website on a laptop"></a>
+      <div class="txt">
+        <div class="top"><span class="bullet">4</span><span class="label"><span class="ph">[ADD YEAR]</span> · Brand + UI</span></div>
+        <h3 class="title">YesPojištění</h3>
+        <p>Brand, logotype, website and app for comparing and buying insurance online. The aim was to make choosing a policy feel simple.</p>
+        <div class="rows">
+          <div class="row"><span>Brand</span><span class="value">Identity · logotype</span></div>
+          <div class="row"><span>Product</span><span class="value">Website · app</span></div>
+          <div class="row"><span>Also in insurance</span><span class="value">AXA health insurance booking</span></div>
+        </div>
+        <div><a class="btn" href="#yes">Read case study</a></div>
+      </div>
+    </article>
+
+    <article class="grid proj" id="p-random">
+      <a class="shot" href="#random"><img src="img/random.jpg" width="1600" height="1200" loading="lazy" alt="Black apron with the scattered Random logotype"></a>
+      <div class="txt">
+        <div class="top"><span class="bullet">5</span><span class="label">2021 · Brand identity</span></div>
+        <h3 class="title">Random Sandwich Bistro</h3>
+        <p>An identity for a Prague bistro where the logo is never set the same way twice. A Property Randomizer plugin generates unlimited variants of one logo. Featured on DesignRush.</p>
+        <div class="rows">
+          <div class="row"><span>Design</span><span class="value">Tomáš Hustoles</span></div>
+          <div class="row"><span>Art direction</span><span class="value">Kuba Novák</span></div>
+          <div class="row"><span>Photography</span><span class="value">Ondřej Duffek</span></div>
+        </div>
+        <div><a class="btn" href="#random">Read case study</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- APPS -->
+  <section class="section" id="apps">
+    <div class="sh"><h2 class="label">Apps I design and ship</h2><span class="caption">iOS · App Store · under my own name</span></div>
+    <div class="apps">
+      <a class="app" href="https://apps.apple.com/us/app/focusdots-pomodoro-blocker/id6759938697" target="_blank" rel="noopener"><img src="img/app-focusdots.jpg" width="72" height="72" alt=""><b>FocusDots</b><span class="caption">Pomodoro blocker</span></a>
+      <a class="app" href="https://apps.apple.com/us/app/mona-art-paint-identifier/id6759001559" target="_blank" rel="noopener"><img src="img/app-mona.jpg" width="72" height="72" alt=""><b>Mona</b><span class="caption">Art and painting identifier</span></a>
+      <a class="app" href="https://apps.apple.com/us/app/whatthebug-insect-identifier/id6759799374" target="_blank" rel="noopener"><img src="img/app-whatthebug.jpg" width="72" height="72" alt=""><b>WhatTheBug</b><span class="caption">Insect identifier</span></a>
+      <a class="app" href="https://apps.apple.com/us/app/deficit-today-calorie-tracker/id6790009240" target="_blank" rel="noopener"><img src="img/app-deficit.jpg" width="72" height="72" alt=""><b>Deficit.today</b><span class="caption">Calorie tracker</span></a>
+      <a class="app" href="https://apps.apple.com/us/app/ohayo-morning-briefing/id6829345243" target="_blank" rel="noopener"><img src="img/app-ohayo.jpg" width="72" height="72" alt=""><b>Ohayo</b><span class="caption">Morning briefing</span></a>
+    </div>
+    <div class="rows also">
+      <div class="row"><a href="https://randommockups.com" target="_blank" rel="noopener">randommockups.com</a><span class="muted">AI mockup generator for websites and SaaS</span></div>
+      <div class="row"><a href="https://www.framer.com/marketplace/" target="_blank" rel="noopener">Framer templates</a><span class="muted">9 templates on the Framer Marketplace</span></div>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHY AND 3D -->
+  <section class="section" id="visual">
+    <div class="sh"><h2 class="label">3D</h2><span class="caption">Personal work · Blender</span></div>
+    <p class="muted">Light and shape studies. Some became Posttters posters and phone wallpapers.</p>
+    <div class="tiles t3">
+      <figure class="tile43"><video width="960" height="720" src="media/red-ball.mp4" poster="img/poster-red-ball.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a red ball"></video></figure>
+      <figure class="tile43"><video width="960" height="720" src="media/stairs.mp4" poster="img/poster-stairs.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of shapes on a staircase"></video></figure>
+      <figure class="tile43"><video width="960" height="720" src="media/blue-spheres.mp4" poster="img/poster-blue-spheres.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a cluster of blue spheres"></video></figure>
+      <figure class="tile34"><img src="img/3d-wallpaper3.jpg" width="646" height="1400" loading="lazy" alt="Render of a floating disc above a black cone"></figure>
+      <figure class="tile34"><img src="img/3d-wallpaper4.jpg" width="646" height="1400" loading="lazy" alt="Render of a floating disc above black stairs"></figure>
+      <figure class="tile34"><img src="img/3d-bauhaus-p.jpg" width="1400" height="1050" loading="lazy" alt="Render of a Bauhaus composition with a blue letter P and a yellow arch"></figure>
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="sh"><h2 class="label">About</h2><span class="caption">EN · DE · CS</span></div>
+    <div class="grid">
+      <div class="about-l">
+        <h3 class="title">I work where the product meets the brand.</h3>
+        <div class="prose">
+          <p>I've designed digital products since 2012. I started as Storyous's first designer, moved to Berlin to design banking for Commerzbank at Neugelb, and since 2021 I've worked on enterprise software and brand at SAP Fioneer.</p>
+          <p>At Fioneer I design Fiori apps for banking, insurance and finance teams, test what gets built against the design, and look after the brand the products ship under. Outside work I design and release my own iOS apps.</p>
+        </div>
+      </div>
+      <div class="about-r">
+        <div class="rows xp">
+          <div class="row"><span>2021–now</span><span><b>SAP Fioneer</b> · Senior Product Designer</span></div>
+          <div class="row"><span>2017–2021</span><span><b>Neugelb · Commerzbank</b> · Senior Product Designer</span></div>
+          <div class="row"><span>2016–2017</span><span><b>Bonaverde</b> · UI Designer</span></div>
+          <div class="row"><span>2014–2016</span><span><b>Storyous</b> · First designer</span></div>
+          <div class="row"><span>2014–2016</span><span><b>StoryTLRS</b> · Web Designer</span></div>
+          <div class="row"><span>2012–2013</span><span><b>Pixelfield</b> · Junior UI Designer</span></div>
+        </div>
+        <p class="caption">Other clients: Unilever, Rockaway Capital, Sazka, Decrypt, Shopify Burst, Rado Watches, Jack Daniel's Fire, Modernista, Monomo Games, BrandTotal, Banh Mi Makers, Wild &amp; Coco, Lokal Eat and more.</p>
+      </div>
+    </div>
+    <div class="princ">
+      <div><span class="bullet">1</span><h3 class="heading">Systems before screens</h3><p>A brand guideline, a Fiori pattern, a component. I set the rule once and let the screens follow it.</p></div>
+      <div><span class="bullet">2</span><h3 class="heading">Design until it ships</h3><p>I review builds screen by screen: functions, translations, Fiori standards, and whether what shipped matches what we agreed.</p></div>
+      <div><span class="bullet">3</span><h3 class="heading">Ship it myself</h3><p>Five apps on the App Store keep me honest about scope, trade-offs and the last details nobody asks for.</p></div>
+    </div>
+    <div><a class="btn" href="#all-3d">See all 3D</a></div>
+  </section>
+
+  <!-- PHOTOGRAPHY -->
+  <section class="section" id="photography">
+    <div class="sh"><h2 class="label">Photography</h2><span class="caption">Personal work · Fujifilm</span></div>
+    <p class="muted">Berlin and travels.</p>
+    <div class="tiles t4">
+      <figure class="tile45"><img src="img/ph-dscf9215.jpg" width="933" height="1400" loading="lazy" alt="Yellow vintage car in a brutalist underpass with a red stripe"></figure>
+      <figure class="tile45"><img src="img/ph-dscf4854.jpg" width="1400" height="933" loading="lazy" alt="Hand holding a pencil against a red wall"></figure>
+      <figure class="tile45"><img src="img/ph-dscf6746.jpg" width="933" height="1400" loading="lazy" alt="Inside a Berlin tram with yellow handrails"></figure>
+      <figure class="tile45"><img src="img/ph-dscf9716.jpg" width="1400" height="933" loading="lazy" alt="Berlin TV tower framed diagonally between buildings"></figure>
+      <figure class="tile45"><img src="img/ph-dscf5164.jpg" width="1400" height="933" loading="lazy" alt="Hand holding a red table tennis paddle against blue"></figure>
+      <figure class="tile45"><img src="img/ph-dscf5833.jpg" width="933" height="1400" loading="lazy" alt="Wooden stairs leading down to waves on a rocky shore"></figure>
+      <figure class="tile45"><img src="img/ph-dscf8244.jpg" width="1400" height="933" loading="lazy" alt="Swing carousel tower against a cloudy sky"></figure>
+      <figure class="tile45"><img src="img/ph-dscf1319.jpg" width="1400" height="933" loading="lazy" alt="Quiet café interior with a person at the bar"></figure>
+    </div>
+    <div><a class="btn" href="#all-photos">See all photos</a></div>
+  </section>
+</main>
+
+<!-- ===================== CASE STUDY: SAP FIONEER ===================== -->
+<main class="wrap" data-view="fioneer" data-title="SAP Fioneer">
+  <a class="back" href="#work">← All work</a>
+
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Case study · 2021–now</span>
+      <h1 class="name">SAP Fioneer</h1>
+      <p class="claim">Banking, insurance and finance software, <span>and the brand around it.</span></p>
+    </div>
+    <div class="m">
+      <div class="rows">
+        <div class="row"><span>Role</span><span class="value">Senior Product Designer</span></div>
+        <div class="row"><span>Since</span><span class="value">October 2021</span></div>
+        <div class="row"><span>Platform</span><span class="value">SAP Fiori · web · mobile</span></div>
+        <div class="row"><span>Products</span><span class="value">5 + brand and web</span></div>
+        <div class="row"><span>Team</span><span class="value"><span class="ph">[ADD TEAM]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="shot"><img src="img/cas-hero.jpg" width="1600" height="900" alt="Cloud Accounting Subledger dashboard with days until closing date, open tasks and reconciliation"></figure>
+
+  <nav class="route" aria-label="Case study sections" id="route">
+    <a href="#cs-context"><span class="bullet">1</span>Context</a>
+    <a href="#cs-role"><span class="bullet">2</span>My role</a>
+    <a href="#cs-problem"><span class="bullet">3</span>Problem</a>
+    <a href="#cs-process"><span class="bullet">4</span>Process</a>
+    <a href="#cs-outcome"><span class="bullet">5</span>Outcome</a>
+    <a href="#cs-visuals"><span class="bullet">6</span>Visuals</a>
+  </nav>
+
+  <section class="grid cs" id="cs-context">
+    <div class="k"><span class="bullet">1</span><h2 class="label">Context</h2></div>
+    <div class="c">
+      <div class="prose">
+        <p class="heading">SAP Fioneer started in 2021 to take SAP's software for banks, insurers and finance teams forward as its own company.</p>
+        <p>Its products run core processes: card programmes, collateral behind secured loans, insurance distribution, subledger accounting. Most of them live inside SAP's Fiori ecosystem, next to the SAP apps their users already know. I joined in October 2021, in the company's first months, when both the products and the brand were being shaped.</p>
+        <p class="muted"><span class="ph">[ADD: who uses these screens day to day, e.g. bank operations, accountants, insurance product managers]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cs-role">
+    <div class="k"><span class="bullet">2</span><h2 class="label">My role</h2></div>
+    <div class="c">
+      <p class="heading">Senior Product Designer across five products, plus the brand and website.</p>
+      <div class="rows prod">
+        <div class="row"><span>Digital Banking</span><span>Retail banking for growing banks: account overview, payments and transfers, loans, on web and mobile.</span></div>
+        <div class="row"><span>Card Management</span><span>Fiori app for running card programmes: card data, new entries, changes across the card lifecycle.</span></div>
+        <div class="row"><span>Engagement Hub</span><span>Insurance distribution: build product propositions, bundle coverages, track analytics.</span></div>
+        <div class="row"><span>Cloud Accounting Subledger</span><span>Subledger accounting: closing dashboard, postings, monitoring.</span></div>
+        <div class="row"><span>Collateral Management</span><span>The value behind secured loans: agreements, calculations, real estate.</span></div>
+        <div class="row"><span>Brand and web</span><span>Brand guidelines website, brand assets, and the new sapfioneer.com.</span></div>
+      </div>
+      <p class="muted">Day to day: user flows and UI in Figma, working with product owners and developers, design QA of builds, and brand work. <span class="ph">[ADD: your exact scope per product and who you worked with]</span></p>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cs-problem">
+    <div class="k"><span class="bullet">3</span><h2 class="label">Problem</h2></div>
+    <div class="c">
+      <p class="heading">Dense, high-stakes software that has to feel native to SAP and still look like Fioneer.</p>
+      <div class="prob">
+        <div><h3 class="value">Dense data</h3><p>Postings, collateral values, card authorisations. Screens carry many fields, and a wrong one costs money.</p></div>
+        <div><h3 class="value">Legacy behaviour</h3><p>Functions that expert users ran in SAP GUI for years have to move to Fiori without losing what they rely on.</p></div>
+        <div><h3 class="value">Two identities</h3><p>The products sit in Fiori next to SAP's own apps. The company is new and needed a brand of its own.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cs-process">
+    <div class="k"><span class="bullet">4</span><h2 class="label">Process</h2></div>
+    <div class="c">
+      <div class="dec">
+        <span class="label">Decision 1 · Card Management</span>
+        <h3 class="heading">Fiori standard first, custom only where the domain needs it.</h3>
+        <p>Screens start from standard Fiori floorplans and controls. A custom pattern goes in only when a standard one can't carry the task. <span class="ph">[ADD EXAMPLE]</span></p>
+        <div class="tr"><span class="label">Trade-off</span><span>Less visual freedom per product. In return the apps behave like the SAP apps users already know, and upgrades stay cheap. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/card-home.jpg" width="1600" height="900" loading="lazy" alt="Card Management Fiori launchpad with card tiles"></figure>
+          <figure class="shot"><img src="img/card-data.jpg" width="1600" height="900" loading="lazy" alt="Card Management display card data screen"></figure>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="label">Decision 2 · Collateral Management</span>
+        <h3 class="heading">Carry SAP GUI behaviour across first, then improve it.</h3>
+        <p>For dialogs such as measurement bases in real estate management, I kept the functions of the SAP GUI original, worked them out in a separate working file, then brought them into the main user-flow file.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Slower to modernise. Expert users keep the model they already know, and nothing they depend on gets lost in the move. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/cms-agreement.jpg" width="1600" height="900" loading="lazy" alt="Collateral Management agreement screen"></figure>
+          <figure class="shot"><img src="img/cms-calc.jpg" width="1600" height="900" loading="lazy" alt="Collateral Management calculations screen"></figure>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="label">Decision 3 · All products</span>
+        <h3 class="heading">Design QA is part of the design job.</h3>
+        <p>I test every build in two passes. Functional: buttons, German translations, standard Fiori controls, filters, table editing, drill-downs. Acceptance: does the build match the approved design? Anything that was in the design and isn't in the build is logged as a defect.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Time away from new design work. Fewer surprises at release, and the shipped product is the one we designed.</span></div>
+      </div>
+
+      <div class="dec">
+        <span class="label">Decision 4 · Brand and web</span>
+        <h3 class="heading">One brand system for product, marketing and web.</h3>
+        <p>I worked on the Fioneer brand as it grew: a brand guidelines website covering colour, imagery and the particle graphic style, then campaigns such as the company values, and finally the new sapfioneer.com built on the same system.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Guidelines take time to write and maintain. They let many teams produce on-brand work without going through one designer. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/brand-1.jpg" width="1600" height="1035" loading="lazy" alt="Fioneer brand guidelines website, colours page"></figure>
+          <figure class="shot"><img src="img/brand-2.jpg" width="1600" height="1035" loading="lazy" alt="Fioneer brand guidelines website, imagery page with particle graphics"></figure>
+        </div>
+        <figure class="shot"><img src="img/brand-values.jpg" width="1600" height="599" loading="lazy" alt="Fioneer values campaign posters"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cs-outcome">
+    <div class="k"><span class="bullet">5</span><h2 class="label">Outcome</h2></div>
+    <div class="c">
+      <div class="rows">
+        <div class="row"><span>Products</span><span class="value">5 products live, screens shown on sapfioneer.com</span></div>
+        <div class="row"><span>Brand</span><span class="value">Guidelines website and brand assets in use</span></div>
+        <div class="row"><span>Website</span><span class="value"><a class="link" href="https://www.sapfioneer.com" target="_blank" rel="noopener">sapfioneer.com</a> live on the new system</span></div>
+        <div class="row"><span>Impact</span><span class="value"><span class="ph">[ADD METRIC]</span></span></div>
+        <div class="row"><span>Feedback</span><span class="value"><span class="ph">[ADD QUOTE from a PM or stakeholder]</span></span></div>
+      </div>
+      <figure class="shot"><img src="img/web-cover.jpg" width="1600" height="1200" loading="lazy" alt="The new sapfioneer.com homepage on a laptop"></figure>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cs-visuals">
+    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
+    <div class="c">
+      <div class="gal">
+        <figure class="wide"><div class="shot"><img src="img/db-mobile.jpg" width="1600" height="900" loading="lazy" alt="Digital Banking payment screen on web and mobile login"></div><figcaption class="caption">Digital Banking · payments on web and mobile</figcaption></figure>
+        <figure><div class="shot"><img src="img/db-overview.jpg" width="1600" height="900" loading="lazy" alt="Digital Banking account overview"></div><figcaption class="caption">Digital Banking · account overview</figcaption></figure>
+        <figure><div class="shot"><img src="img/db-loan.jpg" width="1600" height="900" loading="lazy" alt="Digital Banking home loan"></div><figcaption class="caption">Digital Banking · home loan</figcaption></figure>
+        <figure><div class="shot"><img src="img/eh-prop.jpg" width="1600" height="1600" loading="lazy" alt="Engagement Hub new proposition with coverages per plan"></div><figcaption class="caption">Engagement Hub · building a proposition</figcaption></figure>
+        <figure><div class="shot"><img src="img/eh-analytics.jpg" width="1600" height="1600" loading="lazy" alt="Engagement Hub analytics"></div><figcaption class="caption">Engagement Hub · analytics</figcaption></figure>
+        <figure><div class="shot"><img src="img/cas-posting.jpg" width="1600" height="1600" loading="lazy" alt="Cloud Accounting Subledger posting"></div><figcaption class="caption">Cloud Accounting Subledger · posting</figcaption></figure>
+        <figure><div class="shot"><img src="img/cas-monitor.jpg" width="1600" height="1600" loading="lazy" alt="Cloud Accounting Subledger monitoring"></div><figcaption class="caption">Cloud Accounting Subledger · monitoring</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/card-new.jpg" width="1600" height="900" loading="lazy" alt="Card Management new entry"></div><figcaption class="caption">Card Management · new entry</figcaption></figure>
+      </div>
+      <p class="caption">Product screens © SAP Fioneer.</p>
+    </div>
+  </section>
+
+  <div class="next">
+    <a class="link" href="#work">← All work</a>
+    <span><span class="label">Next</span> <a class="link" href="#commerzbank">Neugelb · Commerzbank</a></span>
+  </div>
+</main>
+
+<!-- ===================== CASE STUDY: NEUGELB · COMMERZBANK ===================== -->
+<main class="wrap" data-view="commerzbank" data-title="Neugelb · Commerzbank">
+  <a class="back" href="#work">← All work</a>
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Case study · 2017–2021</span>
+      <h1 class="name">Neugelb · Commerz&shy;bank</h1>
+      <p class="claim">Digital banking for one of Germany's largest banks, <span>and for Oro, a fintech neobank.</span></p>
+    </div>
+    <div class="m">
+      <div class="rows">
+        <div class="row"><span>Role</span><span class="value">Senior Product Designer</span></div>
+        <div class="row"><span>Where</span><span class="value">Neugelb, Berlin</span></div>
+        <div class="row"><span>Years</span><span class="value">2017–2021</span></div>
+        <div class="row"><span>Products</span><span class="value">Portal · mobile app · Oro</span></div>
+        <div class="row"><span>Team</span><span class="value"><span class="ph">[ADD TEAM]</span></span></div>
+      </div>
+    </div>
+  </section>
+  <figure class="shot"><img src="img/cb-iphone.jpg" width="1600" height="1200" loading="lazy" alt="Banking app screens on several phones"></figure>
+  <nav class="route" aria-label="Case study sections">
+    <a href="#cb-context"><span class="bullet">1</span>Context</a><a href="#cb-role"><span class="bullet">2</span>My role</a><a href="#cb-problem"><span class="bullet">3</span>Problem</a><a href="#cb-process"><span class="bullet">4</span>Process</a><a href="#cb-outcome"><span class="bullet">5</span>Outcome</a><a href="#cb-visuals"><span class="bullet">6</span>Visuals</a>
+  </nav>
+
+  <section class="grid cs" id="cb-context">
+    <div class="k"><span class="bullet">1</span><h2 class="label">Context</h2></div>
+    <div class="c"><div class="prose">
+      <p class="heading">Neugelb is the Berlin service-design agency that builds Commerzbank's digital products.</p>
+      <p>The job was to bring digital thinking, innovation and human-centred design into a traditional bank: many products, many teams, one brand. Next to the bank's own channels, Neugelb also worked on Oro, a neobank app.</p>
+    </div></div>
+  </section>
+
+  <section class="grid cs" id="cb-role">
+    <div class="k"><span class="bullet">2</span><h2 class="label">My role</h2></div>
+    <div class="c">
+      <p class="heading">Senior Product Designer on the bank's web portal, its mobile app and Oro.</p>
+      <div class="rows prod">
+        <div class="row"><span>Commerzbank Portal</span><span>The bank's customer web portal. <span class="ph">[ADD: your scope]</span></span></div>
+        <div class="row"><span>Commerzbank app</span><span>Mobile banking for private customers. <span class="ph">[ADD: your scope]</span></span></div>
+        <div class="row"><span>Oro</span><span>A neobank app: onboarding, money trackers, spending and savings insights.</span></div>
+        <div class="row"><span>Across products</span><span>Visual direction, data visualisation, photography, and in-house products and corporate identity.</span></div>
+      </div>
+      <p class="muted">Methods: UX, UI, design thinking, photography.</p>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cb-problem">
+    <div class="k"><span class="bullet">3</span><h2 class="label">Problem</h2></div>
+    <div class="c">
+      <p class="heading">A traditional bank with many digital products that needed to look and work like one.</p>
+      <div class="prob">
+        <div><h3 class="value">Many products</h3><p>Portal, app and campaigns came from different teams. They had to share one visual direction.</p></div>
+        <div><h3 class="value">Traditional bank</h3><p>Digital customers expect the clarity of a fintech. The bank brings decades of process with it.</p></div>
+        <div><h3 class="value">Money is abstract</h3><p>Balances, budgets and pensions are hard to grasp as raw numbers. <span class="ph">[CONFIRM]</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cb-process">
+    <div class="k"><span class="bullet">4</span><h2 class="label">Process</h2></div>
+    <div class="c">
+      <div class="dec">
+        <span class="label">Decision 1 · Portal and campaigns</span>
+        <h3 class="heading">One visual direction applied across every product.</h3>
+        <p>I applied a coherent visual direction to many digital products on the bank's side, from portal pages to product campaigns, so they read as one Commerzbank.</p>
+        <div class="tr"><span class="label">Trade-off</span><span><span class="ph">[ADD: what you gave up, e.g. per-team freedom, and what it bought]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/cb-portal-4x3.jpg" width="1494" height="1121" loading="lazy" alt="Commerzbank portal page about securing your life's work"></figure>
+          <figure class="shot"><img src="img/cb-junox3.jpg" width="1600" height="1200" loading="lazy" alt="Travel packages page with illustrated icons"></figure>
+        </div>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 2 · Oro</span>
+        <h3 class="heading">Talk about money in sentences, not tables.</h3>
+        <p>Oro's insights speak plainly: "You still have 80 € left from your budget", or what four subscriptions cost you each month. Each insight ends with one next step.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Less data on screen at once. Each insight is easier to act on. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/oro-1.jpg" width="1600" height="1600" loading="lazy" alt="Oro new tracker and money tracker insight screens"></figure>
+          <figure class="shot"><img src="img/oro-4.jpg" width="1600" height="1600" loading="lazy" alt="Oro subscriptions insight on a phone"></figure>
+        </div>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 3 · Data visualisation</span>
+        <h3 class="heading">Charts and illustration as part of the language.</h3>
+        <p>Data visualisation and illustration were designed as part of the visual system rather than added per screen. <span class="ph">[ADD: one concrete example and why]</span></p>
+        <div class="pair">
+          <figure class="shot"><img src="img/cb-dataviz.jpg" width="1600" height="1200" loading="lazy" alt="Bar chart data visualisation in yellow and grey"></figure>
+          <figure class="shot"><img src="img/cb-junox.jpg" width="1600" height="1200" loading="lazy" alt="Collage of campaign landing page and app screens"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cb-outcome">
+    <div class="k"><span class="bullet">5</span><h2 class="label">Outcome</h2></div>
+    <div class="c">
+      <div class="rows">
+        <div class="row"><span>Commerzbank</span><span class="value"><span class="ph">[ADD: what shipped on portal and app]</span></span></div>
+        <div class="row"><span>Oro</span><span class="value"><span class="ph">[ADD: launch status]</span></span></div>
+        <div class="row"><span>Impact</span><span class="value"><span class="ph">[ADD METRIC]</span></span></div>
+        <div class="row"><span>Next step</span><span class="value">Joined SAP Fioneer in 2021</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="cb-visuals">
+    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
+    <div class="c">
+      <div class="gal">
+        <figure class="wide"><div class="shot"><img src="img/cb-group.jpg" width="1600" height="805" loading="lazy" alt="Grid of mobile banking screens"></div><figcaption class="caption">Mobile app · screen set</figcaption></figure>
+        <figure><div class="shot"><img src="img/oro-2.jpg" width="1600" height="1600" loading="lazy" alt="Oro welcome and account screens"></div><figcaption class="caption">Oro · welcome and accounts</figcaption></figure>
+        <figure><div class="shot"><img src="img/oro-3.jpg" width="1600" height="1600" loading="lazy" alt="Oro savings and pension insights"></div><figcaption class="caption">Oro · savings insights</figcaption></figure>      </div>
+    </div>
+  </section>
+  <div class="next"><a class="link" href="#work">← All work</a><span><span class="label">Next</span> <a class="link" href="#storyous">Storyous</a></span></div>
+</main>
+
+<!-- ===================== CASE STUDY: STORYOUS ===================== -->
+<main class="wrap" data-view="storyous" data-title="Storyous">
+  <a class="back" href="#work">← All work</a>
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Case study · 2014–2016</span>
+      <h1 class="name">Storyous</h1>
+      <p class="claim">The first designer at a restaurant-tech startup, <span>and everything it needed designed.</span></p>
+    </div>
+    <div class="m">
+      <div class="rows">
+        <div class="row"><span>Role</span><span class="value">First designer, then a small team</span></div>
+        <div class="row"><span>Years</span><span class="value">2014–2016</span></div>
+        <div class="row"><span>Platform</span><span class="value">Tablet POS · web · iOS · Android</span></div>
+        <div class="row"><span>Customers</span><span class="value">2,000+ restaurants and cafés</span></div>
+        <div class="row"><span>Team</span><span class="value"><span class="ph">[ADD TEAM SIZE]</span></span></div>
+      </div>
+    </div>
+  </section>
+  <figure class="shot"><img src="img/st-system.jpg" width="1600" height="1066" loading="lazy" alt="Storyous tablet point of sale with receipt printer"></figure>
+  <nav class="route" aria-label="Case study sections">
+    <a href="#st-context"><span class="bullet">1</span>Context</a><a href="#st-role"><span class="bullet">2</span>My role</a><a href="#st-problem"><span class="bullet">3</span>Problem</a><a href="#st-process"><span class="bullet">4</span>Process</a><a href="#st-outcome"><span class="bullet">5</span>Outcome</a><a href="#st-visuals"><span class="bullet">6</span>Visuals</a>
+  </nav>
+
+  <section class="grid cs" id="st-context">
+    <div class="k"><span class="bullet">1</span><h2 class="label">Context</h2></div>
+    <div class="c"><div class="prose">
+      <p class="heading">Storyous builds a point-of-sale system for restaurants and cafés that runs on a tablet.</p>
+      <p>I joined early in the company's development, as its first designer. It was my first job, and the one I learned the most from: there was no design team, no brand and no system yet, so every screen and every asset started from zero.</p>
+    </div></div>
+  </section>
+
+  <section class="grid cs" id="st-role">
+    <div class="k"><span class="bullet">2</span><h2 class="label">My role</h2></div>
+    <div class="c">
+      <p class="heading">First designer. Over time, with a small team, I built every asset the company needed.</p>
+      <div class="rows prod">
+        <div class="row"><span>Point of sale</span><span>The tablet app staff use to take orders and payments.</span></div>
+        <div class="row"><span>Back office</span><span>Data management and visualisations for owners.</span></div>
+        <div class="row"><span>Mobile apps</span><span>iOS and Android app features for clients.</span></div>
+        <div class="row"><span>Sales and marketing</span><span>Marketing sites, pricing packages, flyers and print.</span></div>
+        <div class="row"><span>Brand</span><span>Visual identity and illustration.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="st-problem">
+    <div class="k"><span class="bullet">3</span><h2 class="label">Problem</h2></div>
+    <div class="c">
+      <p class="heading">Software that works during a lunch rush, for owners who never asked for software.</p>
+      <div class="prob">
+        <div><h3 class="value">Busy staff</h3><p>The till is used standing, in a hurry, by people who were trained in minutes. <span class="ph">[CONFIRM]</span></p></div>
+        <div><h3 class="value">Unreliable Wi-Fi</h3><p>Restaurants lose connection. The till has to keep selling and say clearly what is going on.</p></div>
+        <div><h3 class="value">New regulation</h3><p>The Czech electronic sales registration (EET) changed how every sale is recorded, and owners needed it explained.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="st-process">
+    <div class="k"><span class="bullet">4</span><h2 class="label">Process</h2></div>
+    <div class="c">
+      <div class="dec">
+        <span class="label">Decision 1 · Point of sale</span>
+        <h3 class="heading">Make the offline state impossible to miss.</h3>
+        <p>When the connection drops, the till says so in plain words ("Careful, you're working offline") and keeps working, so staff never wonder whether a sale went through.</p>
+        <div class="tr"><span class="label">Trade-off</span><span><span class="ph">[ADD: what you weighed, e.g. alarming staff vs. hiding a real risk]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/st-offline.jpg" width="1600" height="1200" loading="lazy" alt="Illustration of a cloud disconnected from a tablet till"></figure>
+          <figure class="shot"><img src="img/st-login.jpg" width="1600" height="1200" loading="lazy" alt="Storyous login screen with illustrated kitchen"></figure>
+        </div>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 2 · EET</span>
+        <h3 class="heading">Explain the law in three pictures.</h3>
+        <p>For the electronic sales registration we explained the whole flow in three illustrated steps, from the till through the cloud to the receipt, instead of a page of legal text.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Simplified, so the fine print lives elsewhere. Owners understood what changes for them. <span class="ph">[CONFIRM]</span></span></div>
+        <figure class="shot"><img src="img/st-eet.jpg" width="1600" height="1200" loading="lazy" alt="Three-step illustrated explanation of EET"></figure>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 3 · Brand</span>
+        <h3 class="heading">One illustration style from product to print.</h3>
+        <p>The same line illustrations and colours run through the app, the pricing packages, the marketing site and the flyers, so a small company looked consistent everywhere.</p>
+        <div class="pair">
+          <figure class="shot"><img src="img/st-packages.jpg" width="1600" height="1200" loading="lazy" alt="Three Storyous pricing packages"></figure>
+          <figure class="shot"><img src="img/st-flyers.jpg" width="1600" height="1142" loading="lazy" alt="Storyous printed flyers"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="st-outcome">
+    <div class="k"><span class="bullet">5</span><h2 class="label">Outcome</h2></div>
+    <div class="c">
+      <div class="rows">
+        <div class="row"><span>Customers</span><span class="value">More than 2,000 restaurant and café owners</span></div>
+        <div class="row"><span>Company</span><span class="value">Still running on these foundations today</span></div>
+        <div class="row"><span>What I learned</span><span class="value"><span class="ph">[ADD: one or two lessons in your words]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="st-visuals">
+    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
+    <div class="c">
+      <div class="gal">
+        <figure><div class="shot"><img src="img/st-portfolio.jpg" width="1406" height="1600" loading="lazy" alt="Storyous tablet till on a café counter"></div><figcaption class="caption">Point of sale on the counter</figcaption></figure>
+        <figure><div class="shot"><img src="img/st-illu.jpg" width="1600" height="1068" loading="lazy" alt="Top-down view of a café table with the tablet till"></div><figcaption class="caption">In use</figcaption></figure>
+        <figure><div class="shot"><img src="img/st-imac.jpg" width="1600" height="1163" loading="lazy" alt="Storyous marketing site on an iMac"></div><figcaption class="caption">Marketing site</figcaption></figure>
+        <figure><div class="shot"><img src="img/st-mag.jpg" width="1600" height="1200" loading="lazy" alt="Storyous magazine site on a laptop"></div><figcaption class="caption">Magazine</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="next"><a class="link" href="#work">← All work</a><span><span class="label">Next</span> <a class="link" href="#yes">YesPojištění</a></span></div>
+</main>
+
+<!-- ===================== CASE STUDY: YESPOJIŠTĚNÍ ===================== -->
+<main class="wrap" data-view="yes" data-title="YesPojištění">
+  <a class="back" href="#work">← All work</a>
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Case study · <span class="ph">[ADD YEAR]</span></span>
+      <h1 class="name">YesPoji&shy;štění</h1>
+      <p class="claim">A brand, website and app <span>that make insurance simple to compare and buy online.</span></p>
+    </div>
+    <div class="m">
+      <div class="rows">
+        <div class="row"><span>Role</span><span class="value">Brand and UI designer</span></div>
+        <div class="row"><span>Scope</span><span class="value">Brand · logotype · website · app</span></div>
+        <div class="row"><span>Markets</span><span class="value">Czech Republic · Slovakia</span></div>
+        <div class="row"><span>Also</span><span class="value">AXA health insurance booking</span></div>
+      </div>
+    </div>
+  </section>
+  <figure class="shot"><img src="img/yes-web.jpg" width="1600" height="1259" loading="lazy" alt="YesPojištění travel insurance homepage with a destination picker"></figure>
+  <nav class="route" aria-label="Case study sections">
+    <a href="#ye-context"><span class="bullet">1</span>Context</a><a href="#ye-role"><span class="bullet">2</span>My role</a><a href="#ye-problem"><span class="bullet">3</span>Problem</a><a href="#ye-process"><span class="bullet">4</span>Process</a><a href="#ye-outcome"><span class="bullet">5</span>Outcome</a><a href="#ye-visuals"><span class="bullet">6</span>Visuals</a>
+  </nav>
+
+  <section class="grid cs" id="ye-context">
+    <div class="k"><span class="bullet">1</span><h2 class="label">Context</h2></div>
+    <div class="c"><div class="prose">
+      <p class="heading">YesPojištění compares and sells insurance online, starting with travel insurance.</p>
+      <p>Its goal is to simplify insurance comparison and purchase. The brand, website and app had to serve that one goal.</p>
+    </div></div>
+  </section>
+
+  <section class="grid cs" id="ye-role">
+    <div class="k"><span class="bullet">2</span><h2 class="label">My role</h2></div>
+    <div class="c">
+      <p class="heading">Brand identity, logotype, website and app.</p>
+      <div class="rows prod">
+        <div class="row"><span>Brand</span><span>Identity and logotype.</span></div>
+        <div class="row"><span>Website</span><span>Comparison and purchase flow for travel insurance.</span></div>
+        <div class="row"><span>App</span><span>The same flow on mobile.</span></div>
+        <div class="row"><span>Team</span><span><span class="ph">[ADD: who you worked with]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="ye-problem">
+    <div class="k"><span class="bullet">3</span><h2 class="label">Problem</h2></div>
+    <div class="c">
+      <p class="heading">Insurance is hard to compare, and few people enjoy buying it.</p>
+      <div class="prob">
+        <div><h3 class="value">Hard to compare</h3><p>Policies differ in coverage and fine print. People can't tell which one fits.</p></div>
+        <div><h3 class="value">Low trust</h3><p>A new online seller has to look as reliable as the insurers it compares. <span class="ph">[CONFIRM]</span></p></div>
+        <div><h3 class="value">Two channels</h3><p>Web and app had to feel like one service.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="ye-process">
+    <div class="k"><span class="bullet">4</span><h2 class="label">Process</h2></div>
+    <div class="c">
+      <div class="dec">
+        <span class="label">Decision 1 · Website</span>
+        <h3 class="heading">Start the purchase on the homepage.</h3>
+        <p>The homepage opens with the first question, where you're travelling, so comparing begins right away instead of after a tour of the site.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>Less room for brand storytelling above the fold. Faster to a price. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="pair">
+          <figure class="shot"><img src="img/yes-iphone.jpg" width="792" height="1600" loading="lazy" alt="YesPojištění mobile site with calculate price button"></figure>
+          <figure class="shot"><img src="img/yes.jpg" width="1600" height="1200" loading="lazy" alt="YesPojištění website on a laptop"></figure>
+        </div>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 2 · Brand</span>
+        <h3 class="heading">A brand that feels easy, not corporate.</h3>
+        <p>A friendly logotype and a fresh green set it apart from traditional insurers, while clean typography keeps it credible. <span class="ph">[ADD: your reasoning]</span></p>
+        <figure class="shot"><img src="img/yes-artboard.jpg" width="1600" height="1108" loading="lazy" alt="YesPojištění car insurance page on a laptop"></figure>
+      </div>
+      <div class="dec">
+        <span class="label">Also in insurance · AXA</span>
+        <h3 class="heading">A simple system for booking health insurance.</h3>
+        <p>For AXA I designed a booking flow for health insurance, through to choosing a payment method. <span class="ph">[ADD: scope and year]</span></p>
+        <div class="pair">
+          <figure class="shot"><img src="img/axa-1.jpg" width="1600" height="1200" loading="lazy" alt="AXA health insurance landing page on a laptop"></figure>
+          <figure class="shot"><img src="img/axa-pay.jpg" width="1600" height="1200" loading="lazy" alt="AXA choose payment method screen on a laptop"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="ye-outcome">
+    <div class="k"><span class="bullet">5</span><h2 class="label">Outcome</h2></div>
+    <div class="c">
+      <div class="rows">
+        <div class="row"><span>Shipped</span><span class="value">Brand, website and app</span></div>
+        <div class="row"><span>Impact</span><span class="value"><span class="ph">[ADD METRIC]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="ye-visuals">
+    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
+    <div class="c">
+      <div class="gal">
+        <figure class="wide"><div class="shot"><img src="img/yes-screens.jpg" width="1600" height="664" loading="lazy" alt="Set of YesPojištění web pages"></div><figcaption class="caption">Website · page set</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/axa-2.jpg" width="1600" height="1200" loading="lazy" alt="AXA booking flow on a laptop"></div><figcaption class="caption">AXA · booking flow</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="next"><a class="link" href="#work">← All work</a><span><span class="label">Next</span> <a class="link" href="#random">Random Sandwich Bistro</a></span></div>
+</main>
+
+<!-- ===================== CASE STUDY: RANDOM SANDWICH BISTRO ===================== -->
+<main class="wrap" data-view="random" data-title="Random Sandwich Bistro">
+  <a class="back" href="#work">← All work</a>
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Case study · 2021</span>
+      <h1 class="name">Random</h1>
+      <p class="claim">A logo that is never set the same way twice, <span>for a sandwich bistro in Prague.</span></p>
+    </div>
+    <div class="m">
+      <div class="rows">
+        <div class="row"><span>Role</span><span class="value">Logo and identity</span></div>
+        <div class="row"><span>Art direction</span><span class="value">Kuba Novák</span></div>
+        <div class="row"><span>Photography</span><span class="value">Ondřej Duffek</span></div>
+        <div class="row"><span>Web</span><span class="value">Semibold</span></div>
+        <div class="row"><span>Typeface</span><span class="value">Matter SQ</span></div>
+      </div>
+    </div>
+  </section>
+  <figure class="shot"><img src="img/rnd-logo.jpg" width="1600" height="1200" loading="lazy" alt="Random Sandwich Bistro sign and logotype"></figure>
+  <nav class="route" aria-label="Case study sections">
+    <a href="#rn-context"><span class="bullet">1</span>Context</a><a href="#rn-role"><span class="bullet">2</span>My role</a><a href="#rn-problem"><span class="bullet">3</span>Problem</a><a href="#rn-process"><span class="bullet">4</span>Process</a><a href="#rn-outcome"><span class="bullet">5</span>Outcome</a><a href="#rn-visuals"><span class="bullet">6</span>Visuals</a>
+  </nav>
+
+  <section class="grid cs" id="rn-context">
+    <div class="k"><span class="bullet">1</span><h2 class="label">Context</h2></div>
+    <div class="c"><div class="prose">
+      <p class="heading">Random Sandwich Bistro is a Prague bistro where things can get a bit random.</p>
+      <p>Sandwiches, drinks and other things, at <a class="link" href="https://www.randombistro.cz" target="_blank" rel="noopener">randombistro.cz</a>. The name was the brief.</p>
+    </div></div>
+  </section>
+
+  <section class="grid cs" id="rn-role">
+    <div class="k"><span class="bullet">2</span><h2 class="label">My role</h2></div>
+    <div class="c">
+      <p class="heading">Logo and visual identity, inside a small team.</p>
+      <div class="rows prod">
+        <div class="row"><span>Design</span><span>Tomáš Hustoles: logo, identity, applications</span></div>
+        <div class="row"><span>Art direction</span><span>Kuba Novák</span></div>
+        <div class="row"><span>Photography</span><span>Ondřej Duffek</span></div>
+        <div class="row"><span>Website</span><span>Semibold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="rn-problem">
+    <div class="k"><span class="bullet">3</span><h2 class="label">Problem</h2></div>
+    <div class="c">
+      <p class="heading">How do you make "random" recognisable?</p>
+      <div class="prob">
+        <div><h3 class="value">Live the name</h3><p>A fixed logo would contradict a brand called Random.</p></div>
+        <div><h3 class="value">Stay recognisable</h3><p>A bistro still needs to be spotted on a street sign and a receipt.</p></div>
+        <div><h3 class="value">Scale it</h3><p>Every new sign, menu or post needs a new variant, without a designer making each one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="rn-process">
+    <div class="k"><span class="bullet">4</span><h2 class="label">Process</h2></div>
+    <div class="c">
+      <div class="dec">
+        <span class="label">Decision 1 · Logo</span>
+        <h3 class="heading">The letters move. The typeface and colours stay.</h3>
+        <p>Each letter of the logo shifts and rotates, but it is always set in Matter SQ, in black and white. The constants make it recognisable, the movement makes it Random.</p>
+        <div class="tr"><span class="label">Trade-off</span><span>No single fixed mark to protect. Recognition comes from type and colour. <span class="ph">[CONFIRM]</span></span></div>
+        <figure class="shot"><img src="img/rnd-frame.jpg" width="1600" height="675" loading="lazy" alt="Twelve variants of the Random logo"></figure>
+        <figure class="shot"><img src="img/rnd-17.jpg" width="1600" height="820" loading="lazy" alt="The word sandwich with scattered letters"></figure>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 2 · Tooling</span>
+        <h3 class="heading">Let a plugin make the variants.</h3>
+        <p>A Property Randomizer plugin generates unlimited variants of the same logo, all part of one identity. Anyone can make a new one in seconds.</p>
+        <div class="pair">
+          <figure class="shot"><img src="img/rnd-plugin.jpg" width="1600" height="1353" loading="lazy" alt="Grid of generated logo variants"></figure>
+          <figure class="shot"><img src="img/rnd-18.jpg" width="730" height="1600" loading="lazy" alt="Property Randomizer plugin panel"></figure>
+        </div>
+      </div>
+      <div class="dec">
+        <span class="label">Decision 3 · Applications</span>
+        <h3 class="heading">Same rules on every surface.</h3>
+        <p>Sign, menus, apron, posters and the website all use the moving letters, black and white, and the bistro's own food photography.</p>
+        <div class="pair">
+          <figure class="shot"><img src="img/rnd-11.jpg" width="1600" height="1200" loading="lazy" alt="Random sign, door sticker and menu"></figure>
+          <figure class="shot"><img src="img/rnd-13.jpg" width="1600" height="1200" loading="lazy" alt="Random menus on black"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="rn-outcome">
+    <div class="k"><span class="bullet">5</span><h2 class="label">Outcome</h2></div>
+    <div class="c">
+      <div class="rows">
+        <div class="row"><span>Recognition</span><span class="value">Featured on DesignRush</span></div>
+        <div class="row"><span>In use</span><span class="value">Bistro signage, menus, merch, randombistro.cz</span></div>
+        <div class="row"><span>Impact</span><span class="value"><span class="ph">[ADD: anything the owners reported]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cs" id="rn-visuals">
+    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
+    <div class="c">
+      <div class="gal">
+        <figure><div class="shot"><img src="img/rnd-photo8.jpg" width="1067" height="1600" loading="lazy" alt="Sandwich and fries on a wooden table"></div><figcaption class="caption">Photography · Ondřej Duffek</figcaption></figure>
+        <figure><div class="shot"><img src="img/rnd-photo87.jpg" width="1067" height="1600" loading="lazy" alt="Breakfast plate with a Random menu"></div><figcaption class="caption">Photography · Ondřej Duffek</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/rnd-16.jpg" width="1600" height="1067" loading="lazy" alt="Dobrou chuť written in moving letters over food"></div><figcaption class="caption">Social</figcaption></figure>
+        <figure><div class="shot"><img src="img/rnd-web2.jpg" width="1600" height="1200" loading="lazy" alt="Random website homepage"></div><figcaption class="caption">Website by Semibold</figcaption></figure>
+        <figure><div class="shot"><img src="img/rnd-mockup.jpg" width="1600" height="1200" loading="lazy" alt="Random poster in an underground passage"></div><figcaption class="caption">Poster</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/rnd-14.jpg" width="1600" height="1200" loading="lazy" alt="Scattered Random letters on kraft paper"></div><figcaption class="caption">Letters</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="next"><a class="link" href="#work">← All work</a><span><span class="label">Next</span> <a class="link" href="#fioneer">SAP Fioneer</a></span></div>
+</main>
+
+<!-- ===================== PHOTOS INDEX ===================== -->
+<main class="wrap" data-view="all-photos" data-title="Photography">
+  <a class="back" href="#photography">← Back to home</a>
+  <section class="grid cs-cover">
+    <div class="w">
+      <span class="label">Photography · 2016–2026</span>
+      <h1 class="name">Photos</h1>
+      <p class="claim">A visual travel diary. <span>Digital and 35 mm film, edited down to the best frames.</span></p>
+    </div>
+  </section>
+  <div class="bento">
+      <a class="btile b22" href="#photos-japan"><span class="bimg"><img src="img/ph/japan/01.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, cover photo"></span><span class="bcap"><b>Japan</b><span class="caption">2026 · Digital · 12 photos</span></span></a>
+      <a class="btile b21" href="#photos-showcase"><span class="bimg"><img src="img/ph/photos2020/01.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, cover photo"></span><span class="bcap"><b>Showcase</b><span class="caption">Berlin and around · Digital · 12 photos</span></span></a>
+      <a class="btile b11" href="#photos-paris"><span class="bimg"><img src="img/ph/paris-2021/01.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, cover photo"></span><span class="bcap"><b>Paris</b><span class="caption">2021 · Digital · 12 photos</span></span></a>
+      <a class="btile b11" href="#photos-mexico-digital"><span class="bimg"><img src="img/ph/mexico-2022/01.jpg" width="799" height="1200" loading="lazy" alt="Mexico 2022, cover photo"></span><span class="bcap"><b>Mexico</b><span class="caption">2022 · Digital · 10 photos</span></span></a>
+      <a class="btile b21" href="#photos-spain"><span class="bimg"><img src="img/ph/spain-2020/01.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, cover photo"></span><span class="bcap"><b>Spain</b><span class="caption">2020 · Digital · 10 photos</span></span></a>
+      <a class="btile b21" href="#photos-budapest"><span class="bimg"><img src="img/ph/budapest2019/01.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, cover photo"></span><span class="bcap"><b>Budapest</b><span class="caption">2019 · Digital · 12 photos</span></span></a>
+      <a class="btile b21" href="#photos-mexico-film"><span class="bimg"><img src="img/ph/mexico2018/01.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, cover photo"></span><span class="bcap"><b>Mexico</b><span class="caption">2018 · Film · 15 photos</span></span></a>
+      <a class="btile b21" href="#photos-portugal"><span class="bimg"><img src="img/ph/portugal2017/01.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, cover photo"></span><span class="bcap"><b>Portugal</b><span class="caption">2017 · Film · 15 photos</span></span></a>
+      <a class="btile b21" href="#photos-georgia"><span class="bimg"><img src="img/ph/georgia2017/01.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, cover photo"></span><span class="bcap"><b>Georgia</b><span class="caption">2017 · Film · 16 photos</span></span></a>
+      <a class="btile b21" href="#photos-morocco"><span class="bimg"><img src="img/ph/morroco2016/01.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, cover photo"></span><span class="bcap"><b>Morocco</b><span class="caption">2016 · Film · 15 photos</span></span></a>
+  </div>
+</main>
+
+<main class="wrap" data-view="photos-japan" data-title="Japan 2026">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2026 · Digital · 12 photos</span>
+    <h1 class="name">Japan</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/japan/01.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, photo 1"></figure>
+      <figure><img src="img/ph/japan/02.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, photo 2"></figure>
+      <figure><img src="img/ph/japan/03.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, photo 3"></figure>
+      <figure><img src="img/ph/japan/04.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 4"></figure>
+      <figure><img src="img/ph/japan/05.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 5"></figure>
+      <figure><img src="img/ph/japan/06.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, photo 6"></figure>
+      <figure><img src="img/ph/japan/07.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 7"></figure>
+      <figure><img src="img/ph/japan/08.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 8"></figure>
+      <figure><img src="img/ph/japan/09.jpg" width="799" height="1200" loading="lazy" alt="Japan 2026, photo 9"></figure>
+      <figure><img src="img/ph/japan/10.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 10"></figure>
+      <figure><img src="img/ph/japan/11.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 11"></figure>
+      <figure><img src="img/ph/japan/12.jpg" width="1200" height="799" loading="lazy" alt="Japan 2026, photo 12"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-showcase">Showcase Berlin and around</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-showcase" data-title="Showcase Berlin and around">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">Berlin and around · Digital · 12 photos</span>
+    <h1 class="name">Showcase</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/photos2020/01.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 1"></figure>
+      <figure><img src="img/ph/photos2020/02.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 2"></figure>
+      <figure><img src="img/ph/photos2020/03.jpg" width="799" height="1200" loading="lazy" alt="Showcase Berlin and around, photo 3"></figure>
+      <figure><img src="img/ph/photos2020/04.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 4"></figure>
+      <figure><img src="img/ph/photos2020/05.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 5"></figure>
+      <figure><img src="img/ph/photos2020/06.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 6"></figure>
+      <figure><img src="img/ph/photos2020/07.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 7"></figure>
+      <figure><img src="img/ph/photos2020/08.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 8"></figure>
+      <figure><img src="img/ph/photos2020/09.jpg" width="1200" height="799" loading="lazy" alt="Showcase Berlin and around, photo 9"></figure>
+      <figure><img src="img/ph/photos2020/10.jpg" width="799" height="1200" loading="lazy" alt="Showcase Berlin and around, photo 10"></figure>
+      <figure><img src="img/ph/photos2020/11.jpg" width="799" height="1200" loading="lazy" alt="Showcase Berlin and around, photo 11"></figure>
+      <figure><img src="img/ph/photos2020/12.jpg" width="799" height="1200" loading="lazy" alt="Showcase Berlin and around, photo 12"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-paris">Paris 2021</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-paris" data-title="Paris 2021">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2021 · Digital · 12 photos</span>
+    <h1 class="name">Paris</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/paris-2021/01.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 1"></figure>
+      <figure><img src="img/ph/paris-2021/02.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 2"></figure>
+      <figure><img src="img/ph/paris-2021/03.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 3"></figure>
+      <figure><img src="img/ph/paris-2021/04.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 4"></figure>
+      <figure><img src="img/ph/paris-2021/05.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 5"></figure>
+      <figure><img src="img/ph/paris-2021/06.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 6"></figure>
+      <figure><img src="img/ph/paris-2021/07.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 7"></figure>
+      <figure><img src="img/ph/paris-2021/08.jpg" width="799" height="1200" loading="lazy" alt="Paris 2021, photo 8"></figure>
+      <figure><img src="img/ph/paris-2021/09.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 9"></figure>
+      <figure><img src="img/ph/paris-2021/10.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 10"></figure>
+      <figure><img src="img/ph/paris-2021/11.jpg" width="1200" height="799" loading="lazy" alt="Paris 2021, photo 11"></figure>
+      <figure><img src="img/ph/paris-2021/12.jpg" width="799" height="1200" loading="lazy" alt="Paris 2021, photo 12"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-mexico-digital">Mexico 2022</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-mexico-digital" data-title="Mexico 2022">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2022 · Digital · 10 photos</span>
+    <h1 class="name">Mexico</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/mexico-2022/01.jpg" width="799" height="1200" loading="lazy" alt="Mexico 2022, photo 1"></figure>
+      <figure><img src="img/ph/mexico-2022/02.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 2"></figure>
+      <figure><img src="img/ph/mexico-2022/03.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 3"></figure>
+      <figure><img src="img/ph/mexico-2022/04.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 4"></figure>
+      <figure><img src="img/ph/mexico-2022/05.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 5"></figure>
+      <figure><img src="img/ph/mexico-2022/06.jpg" width="799" height="1200" loading="lazy" alt="Mexico 2022, photo 6"></figure>
+      <figure><img src="img/ph/mexico-2022/07.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 7"></figure>
+      <figure><img src="img/ph/mexico-2022/08.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 8"></figure>
+      <figure><img src="img/ph/mexico-2022/09.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 9"></figure>
+      <figure><img src="img/ph/mexico-2022/10.jpg" width="1200" height="799" loading="lazy" alt="Mexico 2022, photo 10"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-spain">Spain 2020</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-spain" data-title="Spain 2020">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2020 · Digital · 10 photos</span>
+    <h1 class="name">Spain</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/spain-2020/01.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 1"></figure>
+      <figure><img src="img/ph/spain-2020/02.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 2"></figure>
+      <figure><img src="img/ph/spain-2020/03.jpg" width="799" height="1200" loading="lazy" alt="Spain 2020, photo 3"></figure>
+      <figure><img src="img/ph/spain-2020/04.jpg" width="799" height="1200" loading="lazy" alt="Spain 2020, photo 4"></figure>
+      <figure><img src="img/ph/spain-2020/05.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 5"></figure>
+      <figure><img src="img/ph/spain-2020/06.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 6"></figure>
+      <figure><img src="img/ph/spain-2020/07.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 7"></figure>
+      <figure><img src="img/ph/spain-2020/08.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 8"></figure>
+      <figure><img src="img/ph/spain-2020/09.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 9"></figure>
+      <figure><img src="img/ph/spain-2020/10.jpg" width="1200" height="799" loading="lazy" alt="Spain 2020, photo 10"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-budapest">Budapest 2019</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-budapest" data-title="Budapest 2019">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2019 · Digital · 12 photos</span>
+    <h1 class="name">Budapest</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/budapest2019/01.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 1"></figure>
+      <figure><img src="img/ph/budapest2019/02.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 2"></figure>
+      <figure><img src="img/ph/budapest2019/03.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 3"></figure>
+      <figure><img src="img/ph/budapest2019/04.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 4"></figure>
+      <figure><img src="img/ph/budapest2019/05.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 5"></figure>
+      <figure><img src="img/ph/budapest2019/06.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 6"></figure>
+      <figure><img src="img/ph/budapest2019/07.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 7"></figure>
+      <figure><img src="img/ph/budapest2019/08.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 8"></figure>
+      <figure><img src="img/ph/budapest2019/09.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 9"></figure>
+      <figure><img src="img/ph/budapest2019/10.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 10"></figure>
+      <figure><img src="img/ph/budapest2019/11.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 11"></figure>
+      <figure><img src="img/ph/budapest2019/12.jpg" width="1200" height="799" loading="lazy" alt="Budapest 2019, photo 12"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-mexico-film">Mexico 2018</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-mexico-film" data-title="Mexico 2018">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2018 · Film · 15 photos</span>
+    <h1 class="name">Mexico</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/mexico2018/01.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 1"></figure>
+      <figure><img src="img/ph/mexico2018/02.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 2"></figure>
+      <figure><img src="img/ph/mexico2018/03.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 3"></figure>
+      <figure><img src="img/ph/mexico2018/04.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 4"></figure>
+      <figure><img src="img/ph/mexico2018/05.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 5"></figure>
+      <figure><img src="img/ph/mexico2018/06.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 6"></figure>
+      <figure><img src="img/ph/mexico2018/07.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 7"></figure>
+      <figure><img src="img/ph/mexico2018/08.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 8"></figure>
+      <figure><img src="img/ph/mexico2018/09.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 9"></figure>
+      <figure><img src="img/ph/mexico2018/10.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 10"></figure>
+      <figure><img src="img/ph/mexico2018/11.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 11"></figure>
+      <figure><img src="img/ph/mexico2018/12.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 12"></figure>
+      <figure><img src="img/ph/mexico2018/13.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 13"></figure>
+      <figure><img src="img/ph/mexico2018/14.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 14"></figure>
+      <figure><img src="img/ph/mexico2018/15.jpg" width="1200" height="810" loading="lazy" alt="Mexico 2018, photo 15"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-portugal">Portugal 2017</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-portugal" data-title="Portugal 2017">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2017 · Film · 15 photos</span>
+    <h1 class="name">Portugal</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/portugal2017/01.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 1"></figure>
+      <figure><img src="img/ph/portugal2017/02.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 2"></figure>
+      <figure><img src="img/ph/portugal2017/03.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 3"></figure>
+      <figure><img src="img/ph/portugal2017/04.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 4"></figure>
+      <figure><img src="img/ph/portugal2017/05.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 5"></figure>
+      <figure><img src="img/ph/portugal2017/06.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 6"></figure>
+      <figure><img src="img/ph/portugal2017/07.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 7"></figure>
+      <figure><img src="img/ph/portugal2017/08.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 8"></figure>
+      <figure><img src="img/ph/portugal2017/09.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 9"></figure>
+      <figure><img src="img/ph/portugal2017/10.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 10"></figure>
+      <figure><img src="img/ph/portugal2017/11.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 11"></figure>
+      <figure><img src="img/ph/portugal2017/12.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 12"></figure>
+      <figure><img src="img/ph/portugal2017/13.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 13"></figure>
+      <figure><img src="img/ph/portugal2017/14.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 14"></figure>
+      <figure><img src="img/ph/portugal2017/15.jpg" width="1200" height="810" loading="lazy" alt="Portugal 2017, photo 15"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-georgia">Georgia 2017</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-georgia" data-title="Georgia 2017">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2017 · Film · 16 photos</span>
+    <h1 class="name">Georgia</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/georgia2017/01.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 1"></figure>
+      <figure><img src="img/ph/georgia2017/02.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 2"></figure>
+      <figure><img src="img/ph/georgia2017/03.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 3"></figure>
+      <figure><img src="img/ph/georgia2017/04.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 4"></figure>
+      <figure><img src="img/ph/georgia2017/05.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 5"></figure>
+      <figure><img src="img/ph/georgia2017/06.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 6"></figure>
+      <figure><img src="img/ph/georgia2017/07.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 7"></figure>
+      <figure><img src="img/ph/georgia2017/08.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 8"></figure>
+      <figure><img src="img/ph/georgia2017/09.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 9"></figure>
+      <figure><img src="img/ph/georgia2017/10.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 10"></figure>
+      <figure><img src="img/ph/georgia2017/11.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 11"></figure>
+      <figure><img src="img/ph/georgia2017/12.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 12"></figure>
+      <figure><img src="img/ph/georgia2017/13.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 13"></figure>
+      <figure><img src="img/ph/georgia2017/14.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 14"></figure>
+      <figure><img src="img/ph/georgia2017/15.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 15"></figure>
+      <figure><img src="img/ph/georgia2017/16.jpg" width="1200" height="795" loading="lazy" alt="Georgia 2017, photo 16"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-morocco">Morocco 2016</a></span></div>
+</main>
+
+<main class="wrap" data-view="photos-morocco" data-title="Morocco 2016">
+  <a class="back" href="#all-photos">← All photos</a>
+  <section class="gal-head">
+    <span class="label">2016 · Film · 15 photos</span>
+    <h1 class="name">Morocco</h1>
+  </section>
+  <div class="masonry">
+      <figure><img src="img/ph/morroco2016/01.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 1"></figure>
+      <figure><img src="img/ph/morroco2016/02.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 2"></figure>
+      <figure><img src="img/ph/morroco2016/03.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 3"></figure>
+      <figure><img src="img/ph/morroco2016/04.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 4"></figure>
+      <figure><img src="img/ph/morroco2016/05.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 5"></figure>
+      <figure><img src="img/ph/morroco2016/06.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 6"></figure>
+      <figure><img src="img/ph/morroco2016/07.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 7"></figure>
+      <figure><img src="img/ph/morroco2016/08.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 8"></figure>
+      <figure><img src="img/ph/morroco2016/09.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 9"></figure>
+      <figure><img src="img/ph/morroco2016/10.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 10"></figure>
+      <figure><img src="img/ph/morroco2016/11.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 11"></figure>
+      <figure><img src="img/ph/morroco2016/12.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 12"></figure>
+      <figure><img src="img/ph/morroco2016/13.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 13"></figure>
+      <figure><img src="img/ph/morroco2016/14.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 14"></figure>
+      <figure><img src="img/ph/morroco2016/15.jpg" width="1200" height="810" loading="lazy" alt="Morocco 2016, photo 15"></figure>
+  </div>
+  <div class="next"><a class="link" href="#all-photos">← All photos</a><span><span class="label">Next</span> <a class="link" href="#photos-japan">Japan 2026</a></span></div>
+</main>
+
+<!-- ===================== 3D ===================== -->
+<main class="wrap" data-view="all-3d" data-title="3D">
+  <a class="back" href="#visual">← Back to home</a>
+  <section class="gal-head">
+    <span class="label">Personal work · Blender · 2020–2024</span>
+    <h1 class="name">3D</h1>
+    <p class="muted" style="max-width:56ch">Light, shape and material studies. Some became Posttters posters and phone wallpapers.</p>
+  </section>
+  <div class="masonry">
+      <figure><video width="480" height="360" src="media/3d/01.mp4" poster="img/ph/3d/v01.jpg" muted loop playsinline preload="none" aria-label="3D animation 1"></video></figure>
+      <figure><img src="img/ph/3d/01.jpg" width="1200" height="900" loading="lazy" alt="3D render 1"></figure>
+      <figure><video width="568" height="320" src="media/3d/02.mp4" poster="img/ph/3d/v02.jpg" muted loop playsinline preload="none" aria-label="3D animation 2"></video></figure>
+      <figure><img src="img/ph/3d/02.jpg" width="1200" height="900" loading="lazy" alt="3D render 2"></figure>
+      <figure><video width="800" height="600" src="media/3d/03.mp4" poster="img/ph/3d/v03.jpg" muted loop playsinline preload="none" aria-label="3D animation 3"></video></figure>
+      <figure><img src="img/ph/3d/03.jpg" width="553" height="1200" loading="lazy" alt="3D render 3"></figure>
+      <figure><video width="800" height="599" src="media/3d/04.mp4" poster="img/ph/3d/v04.jpg" muted loop playsinline preload="none" aria-label="3D animation 4"></video></figure>
+      <figure><img src="img/ph/3d/04.jpg" width="553" height="1200" loading="lazy" alt="3D render 4"></figure>
+      <figure><video width="800" height="600" src="media/3d/05.mp4" poster="img/ph/3d/v05.jpg" muted loop playsinline preload="none" aria-label="3D animation 5"></video></figure>
+      <figure><img src="img/ph/3d/05.jpg" width="553" height="1200" loading="lazy" alt="3D render 5"></figure>
+      <figure><video width="800" height="599" src="media/3d/06.mp4" poster="img/ph/3d/v06.jpg" muted loop playsinline preload="none" aria-label="3D animation 6"></video></figure>
+      <figure><img src="img/ph/3d/06.jpg" width="553" height="1200" loading="lazy" alt="3D render 6"></figure>
+      <figure><video width="800" height="599" src="media/3d/07.mp4" poster="img/ph/3d/v07.jpg" muted loop playsinline preload="none" aria-label="3D animation 7"></video></figure>
+      <figure><img src="img/ph/3d/07.jpg" width="553" height="1200" loading="lazy" alt="3D render 7"></figure>
+      <figure><video width="800" height="600" src="media/3d/08.mp4" poster="img/ph/3d/v08.jpg" muted loop playsinline preload="none" aria-label="3D animation 8"></video></figure>
+      <figure><img src="img/ph/3d/08.jpg" width="1200" height="611" loading="lazy" alt="3D render 8"></figure>
+      <figure><video width="800" height="599" src="media/3d/09.mp4" poster="img/ph/3d/v09.jpg" muted loop playsinline preload="none" aria-label="3D animation 9"></video></figure>
+      <figure><video width="800" height="600" src="media/3d/10.mp4" poster="img/ph/3d/v10.jpg" muted loop playsinline preload="none" aria-label="3D animation 10"></video></figure>
+  </div>
+  <div class="next"><a class="link" href="#visual">← Back to home</a><span><span class="label">Next</span> <a class="link" href="#all-photos">Photos</a></span></div>
+</main>
+
+<!-- CONTACT (both views) -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sh"><h2 class="label">Contact</h2><span class="caption">Berlin · Prague · Paris</span></div>
+    <div class="contact-in" style="padding-top:32px">
+      <div class="l">
+        <p class="heading">Hiring a product, UI or brand designer? Write to me.</p>
+        <p class="email" id="email">me@tomashustoles.cz</p>
+        <div class="cta">
+          <button type="button" class="btn btn-primary" id="copy">Copy email</button>
+          <a class="btn" id="dlcv" href="files/tomas-hustoles-cv.pdf" download="tomas-hustoles-cv.pdf">Download CV <span class="caption" style="margin-left:8px">PDF · 390 KB</span></a>
+        </div>
+        <p class="toast" id="toast" aria-live="polite"></p>
+      </div>
+      <div class="r">
+        <div class="rows">
+          <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/tomashustoles/" target="_blank" rel="noopener">tomashustoles</a></div>
+          <div class="row"><span>CV</span><a href="files/tomas-hustoles-cv.pdf" class="dlcv" download="tomas-hustoles-cv.pdf">Download PDF</a></div>
+          <div class="row"><span>Dribbble</span><a href="https://dribbble.com/hustoles" target="_blank" rel="noopener">hustoles</a></div>
+          <div class="row"><span>Instagram</span><a href="https://www.instagram.com/tomashustoles.cz/" target="_blank" rel="noopener">tomashustoles.cz</a></div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span class="caption">Tomáš Hustoles · Berlin · Prague · Paris</span>
+      <span class="caption">© 2026 · Built on the TH Design System</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)');
+  function stored(){try{return localStorage.getItem('th-theme')}catch(e){return null}}
+  function apply(t){
+    if(t){root.setAttribute('data-theme',t)}else{root.removeAttribute('data-theme')}
+    var dark=t?t==='dark':mq.matches;
+    if(dark){root.setAttribute('data-dark','')}else{root.removeAttribute('data-dark')}
+    window.dispatchEvent(new Event('themechange'));
+  }
+  apply(stored());
+  mq.addEventListener&&mq.addEventListener('change',function(){if(!stored())apply(null)});
+  document.getElementById('thbtn').addEventListener('click',function(){
+    var t=root.hasAttribute('data-dark')?'light':'dark';
+    try{localStorage.setItem('th-theme',t)}catch(e){}
+    apply(t);
+  });
+
+  // clock (Prague, Berlin and Paris share CET)
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague',hour12:false}).format(new Date())+' CET'}catch(e){}}
+  tick();setInterval(tick,30000);
+
+  // copy email
+  var toast=document.getElementById('toast');
+  document.getElementById('copy').addEventListener('click',function(){
+    var v='me@tomashustoles.cz';
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent='Selected. Press ⌘C to copy.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){toast.textContent='Copied me@tomashustoles.cz'},sel)}else{sel()}
+  });
+
+
+  // CV download: inside claude.ai the page asks the viewer to save; on a normal host the link works as is
+  var dlApi=null, cvBlob=null;
+  try{ if(window.claude&&claude.use){ claude.use('downloads').then(function(d){dlApi=d}); } }catch(e){}
+  fetch('files/tomas-hustoles-cv.pdf').then(function(r){return r.ok?r.blob():null}).then(function(b){cvBlob=b}).catch(function(){});
+  [].forEach.call(document.querySelectorAll('#dlcv,.dlcv'),function(a){
+    a.addEventListener('click',function(e){
+      if(!dlApi||!cvBlob)return;
+      e.preventDefault();
+      dlApi.save({filename:'tomas-hustoles-cv.pdf',data:cvBlob}).then(function(){toast.textContent='CV saved'}).catch(function(err){
+        if(err&&err.code==='declined')return;
+        toast.textContent='Download not available here. Email me@tomashustoles.cz for the CV.';
+      });
+    });
+  });
+  // views: #fioneer shows the case study, everything else the homepage
+  var views={};[].forEach.call(document.querySelectorAll('[data-view]'),function(el){views[el.getAttribute('data-view')]=el});
+  var current=null;
+  function route(){
+    var h=location.hash.slice(1), el=h&&document.getElementById(h), v='home';
+    if(views[h]&&h!=='home'){v=h}
+    else if(el){var p=el.closest('[data-view]');if(p)v=p.getAttribute('data-view')}
+    if(v!==current){
+      for(var k in views){views[k].classList.toggle('on',k===v);views[k].classList.remove('fade')}
+      void views[v].offsetWidth;views[v].classList.add('fade');
+      current=v;
+      var t=views[v].getAttribute('data-title');
+      document.title=t?t+' · Tomáš Hustoles':'Tomáš Hustoles';
+    }
+    if(!h||views[h]){window.scrollTo(0,0);return}
+    if(el){requestAnimationFrame(function(){el.scrollIntoView()})}
+  }
+  addEventListener('hashchange',route);route();
+
+  // route bullets: red marks the section you are reading
+  var links=[].slice.call(document.querySelectorAll('.route a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var nav=e.target.closest('[data-view]');[].forEach.call(nav.querySelectorAll('.route a'),function(a){a.querySelector('.bullet').classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s)});
+  }
+
+  // 3D loops: play only when visible, never with reduced motion
+  var vids=[].slice.call(document.querySelectorAll('.tiles video, .masonry video'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+  else if('IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();p&&p.catch&&p.catch(function(){})}else{e.target.pause()}})},{threshold:0});
+    vids.forEach(function(v){vio.observe(v)});
+    // a page switch shows videos that were hidden: observe them again so visible ones start
+    // plus a frame-independent check on page switch and scroll
+    var syncT=0;
+    function syncVids(){vids.forEach(function(v){var r=v.getBoundingClientRect();var on=r.height>0&&r.bottom>0&&r.top<innerHeight;if(on&&v.paused){var p=v.play();p&&p.catch&&p.catch(function(){})}else if(!on&&!v.paused){v.pause()}})}
+    function queueSync(){clearTimeout(syncT);syncT=setTimeout(syncVids,120)}
+    addEventListener('hashchange',function(){vids.forEach(function(v){vio.unobserve(v);vio.observe(v)});queueSync()});
+    addEventListener('scroll',queueSync,{passive:true});
+    queueSync();
+  }
+
+})();
+</script>
+</body>
+</html>
