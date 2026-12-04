@@ -260,6 +260,15 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
   .stage{height:320px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* phone: no local time, portrait card with the facts panel below, short nav */
+@media (max-width:560px){
+  .meta .m-hide{display:none}
+  .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:0;padding:16px 0 0}
+  .stage .hero-me{position:relative;right:auto;top:auto;width:min(78%,300px);margin-bottom:-12px}
+  .stage .panel{position:relative;left:auto;bottom:auto;width:100%;border-radius:0 0 24px 24px;border-left:0;border-right:0;border-bottom:0}
+  .bar nav a[href="#apps"],.bar nav a[href="#visual"],.bar nav a[href="#photography"]{display:none}
+}
 </style>
 </head>
 <body>
@@ -286,7 +295,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
       <div class="meta">
         <div><span class="label">Currently</span><span class="value">SAP Fioneer</span></div>
         <div><span class="label">Based</span><span class="value">Berlin · Prague · Paris</span></div>
-        <div><span class="label">Local time</span><span class="value" id="clock">CET</span></div>
+        <div class="m-hide"><span class="label">Local time</span><span class="value" id="clock">CET</span></div>
       </div>
     </div>
     <div class="stage dots" id="stage">
@@ -324,7 +333,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
           <div class="row"><span>Banking</span><span class="value">Digital Banking · Card Management · Collateral</span></div>
           <div class="row"><span>Insurance</span><span class="value">Engagement Hub</span></div>
           <div class="row"><span>Finance</span><span class="value">Cloud Accounting Subledger</span></div>
-          <div class="row"><span>Brand</span><span class="value">Guidelines · website</span></div>
+          <div class="row"><span>Brand</span><span class="value">Guidelines · Website</span></div>
         </div>
         <div><a class="btn" href="#fioneer">Read case study</a></div>
       </div>
@@ -352,8 +361,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <h3 class="title">Storyous</h3>
         <p>I joined the startup as its first designer. With a small team we built everything it needed: the tablet point-of-sale app, back-office data views, iOS and Android apps, marketing sites and the brand. More than 2,000 restaurant and café owners used it.</p>
         <div class="rows">
-          <div class="row"><span>Product</span><span class="value">POS · back office · mobile</span></div>
-          <div class="row"><span>Brand</span><span class="value">Identity · marketing sites</span></div>
+          <div class="row"><span>Product</span><span class="value">POS · Back office · Mobile</span></div>
+          <div class="row"><span>Brand</span><span class="value">Identity · Marketing sites</span></div>
         </div>
         <div><a class="btn" href="#storyous">Read case study</a></div>
       </div>
@@ -366,8 +375,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <h3 class="title">YesPojištění</h3>
         <p>Brand, logotype, website and app for comparing and buying insurance online. The aim was to make choosing a policy feel simple.</p>
         <div class="rows">
-          <div class="row"><span>Brand</span><span class="value">Identity · logotype</span></div>
-          <div class="row"><span>Product</span><span class="value">Website · app</span></div>
+          <div class="row"><span>Brand</span><span class="value">Identity · Logotype</span></div>
+          <div class="row"><span>Product</span><span class="value">Website · App</span></div>
           <div class="row"><span>Also in insurance</span><span class="value">AXA health insurance booking</span></div>
         </div>
         <div><a class="btn" href="#yes">Read case study</a></div>
@@ -392,7 +401,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 
   <!-- APPS -->
   <section class="section" id="apps">
-    <div class="sh"><h2 class="label">Apps I design and ship</h2><span class="caption">iOS · App Store · under my own name</span></div>
+    <div class="sh"><h2 class="label">Apps I design and ship</h2><span class="caption">iOS · App Store · Under my own name</span></div>
     <div class="apps">
       <a class="app" style="--i:0" href="https://apps.apple.com/us/app/focusdots-pomodoro-blocker/id6759938697" target="_blank" rel="noopener"><img src="img/app-focusdots.jpg" width="72" height="72" alt=""><b>FocusDots</b><span class="caption">Pomodoro blocker</span></a>
       <a class="app" style="--i:1" href="https://apps.apple.com/us/app/mona-art-paint-identifier/id6759001559" target="_blank" rel="noopener"><img src="img/app-mona.jpg" width="72" height="72" alt=""><b>Mona</b><span class="caption">Art and painting identifier</span></a>
@@ -484,7 +493,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
       <div class="rows">
         <div class="row"><span>Role</span><span class="value">Senior Product Designer</span></div>
         <div class="row"><span>Since</span><span class="value">October 2021</span></div>
-        <div class="row"><span>Platform</span><span class="value">SAP Fiori · web · mobile</span></div>
+        <div class="row"><span>Platform</span><span class="value">SAP Fiori · Web · Mobile</span></div>
         <div class="row"><span>Products</span><span class="value">5 + brand and web</span></div>
         <div class="row"><span>Team</span><span class="value">Design team in Berlin</span></div>
       </div>
@@ -549,11 +558,11 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <p>Screens start from standard Fiori floorplans and controls. A custom pattern goes in only when a standard one can't carry the task.</p>
         <div class="tr"><span class="label">Trade-off</span><span>Less visual freedom per product. In return the apps behave like the SAP apps users already know, and upgrades stay cheap.</span></div>
         <div class="gal">
-          <figure class="wide"><div class="shot"><img src="img/cas-hero.jpg" width="1600" height="900" loading="lazy" alt="Dashboard with days until closing, open tasks and reconciliation"></div><figcaption class="caption">Cloud Accounting Subledger · accounting dashboard</figcaption></figure>
-          <figure class="wide"><div class="shot"><img src="img/cas-accounting.jpg" width="1600" height="900" loading="lazy" alt="Accounting dashboard with incorrect transactions by category"></div><figcaption class="caption">Cloud Accounting Subledger · variance to prior posting</figcaption></figure>
-          <figure><div class="shot"><img src="img/cas-core.jpg" width="1600" height="1600" loading="lazy" alt="Days until closing, asset changes and open tasks"></div><figcaption class="caption">Cloud Accounting Subledger · closing overview</figcaption></figure>
-          <figure><div class="shot"><img src="img/cas-posting.jpg" width="1600" height="1600" loading="lazy" alt="Posting view with document, subledger and ledger details"></div><figcaption class="caption">Cloud Accounting Subledger · posting view</figcaption></figure>
-          <figure class="wide"><div class="shot"><img src="img/cas-monitor.jpg" width="1600" height="1600" loading="lazy" alt="Monitoring of processes, authorisations and SLA risk jobs"></div><figcaption class="caption">Cloud Accounting Subledger · monitoring</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/cas-hero.jpg" width="1600" height="900" loading="lazy" alt="Dashboard with days until closing, open tasks and reconciliation"></div><figcaption class="caption">Cloud Accounting Subledger · Accounting dashboard</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/cas-accounting.jpg" width="1600" height="900" loading="lazy" alt="Accounting dashboard with incorrect transactions by category"></div><figcaption class="caption">Cloud Accounting Subledger · Variance to prior posting</figcaption></figure>
+          <figure><div class="shot"><img src="img/cas-core.jpg" width="1600" height="1600" loading="lazy" alt="Days until closing, asset changes and open tasks"></div><figcaption class="caption">Cloud Accounting Subledger · Closing overview</figcaption></figure>
+          <figure><div class="shot"><img src="img/cas-posting.jpg" width="1600" height="1600" loading="lazy" alt="Posting view with document, subledger and ledger details"></div><figcaption class="caption">Cloud Accounting Subledger · Posting view</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/cas-monitor.jpg" width="1600" height="1600" loading="lazy" alt="Monitoring of processes, authorisations and SLA risk jobs"></div><figcaption class="caption">Cloud Accounting Subledger · Monitoring</figcaption></figure>
         </div>
       </div>
 
@@ -563,11 +572,11 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <p>Engagement Hub lets insurers launch new propositions on top of their existing core system. The proposition builder takes business users through four steps: plans, attributes, duration and preview. Every coverage is switched in or out per plan in one table, and going live is a choice of three integration methods: API only, API plus widget, or API plus microsite.</p>
         <div class="tr"><span class="label">Trade-off</span><span>A guided, step-by-step flow is slower for experts than one dense form. In return, the people who design the product can configure and publish it themselves.</span></div>
         <div class="gal">
-          <figure class="wide"><div class="shot"><img src="img/eh-hero.jpg" width="1600" height="900" loading="lazy" alt="Latest propositions, product updates, training and revenue"></div><figcaption class="caption">Engagement Hub · overview</figcaption></figure>
-          <figure><div class="shot"><img src="img/eh-prop.jpg" width="1600" height="1600" loading="lazy" alt="Plan options and coverage choices for a travel insurance proposition"></div><figcaption class="caption">Engagement Hub · building a proposition</figcaption></figure>
-          <figure><div class="shot"><img src="img/eh-integrations.jpg" width="1600" height="1600" loading="lazy" alt="API standard and integration method options"></div><figcaption class="caption">Engagement Hub · integrations</figcaption></figure>
-          <figure><div class="shot"><img src="img/eh-analytics.jpg" width="1600" height="1600" loading="lazy" alt="Sales revenue by quarter and gross revenue versus cost"></div><figcaption class="caption">Engagement Hub · analytics</figcaption></figure>
-          <figure><div class="shot"><img src="img/eh-library.jpg" width="1600" height="1600" loading="lazy" alt="Product cards with filters for line of business, country and category"></div><figcaption class="caption">Engagement Hub · products library</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/eh-hero.jpg" width="1600" height="900" loading="lazy" alt="Latest propositions, product updates, training and revenue"></div><figcaption class="caption">Engagement Hub · Overview</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-prop.jpg" width="1600" height="1600" loading="lazy" alt="Plan options and coverage choices for a travel insurance proposition"></div><figcaption class="caption">Engagement Hub · Building a proposition</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-integrations.jpg" width="1600" height="1600" loading="lazy" alt="API standard and integration method options"></div><figcaption class="caption">Engagement Hub · Integrations</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-analytics.jpg" width="1600" height="1600" loading="lazy" alt="Sales revenue by quarter and gross revenue versus cost"></div><figcaption class="caption">Engagement Hub · Analytics</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-library.jpg" width="1600" height="1600" loading="lazy" alt="Product cards with filters for line of business, country and category"></div><figcaption class="caption">Engagement Hub · Products library</figcaption></figure>
         </div>
       </div>
 
@@ -620,7 +629,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <div class="row"><span>Role</span><span class="value">Senior Product Designer</span></div>
         <div class="row"><span>Where</span><span class="value">Neugelb, Berlin</span></div>
         <div class="row"><span>Years</span><span class="value">2017–2021</span></div>
-        <div class="row"><span>Products</span><span class="value">Portal · mobile app · Oro</span></div>
+        <div class="row"><span>Products</span><span class="value">Portal · Mobile app · Oro</span></div>
         <div class="row"><span>Team</span><span class="value">Design team in Berlin</span></div>
       </div>
     </div>
@@ -714,9 +723,9 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
     <div class="c">
       <div class="gal">
-        <figure class="wide"><div class="shot" style="padding:clamp(20px,5vw,56px);background:#fff"><img src="img/cb-group.jpg" width="1600" height="805" loading="lazy" alt="Grid of mobile banking screens"></div><figcaption class="caption">Mobile app · screen set</figcaption></figure>
-        <figure><div class="shot"><img src="img/oro-2.jpg" width="1600" height="1600" loading="lazy" alt="Oro welcome and account screens"></div><figcaption class="caption">Oro · welcome and accounts</figcaption></figure>
-        <figure><div class="shot"><img src="img/oro-3.jpg" width="1600" height="1600" loading="lazy" alt="Oro savings and pension insights"></div><figcaption class="caption">Oro · savings insights</figcaption></figure>      </div>
+        <figure class="wide"><div class="shot" style="padding:clamp(20px,5vw,56px);background:#fff"><img src="img/cb-group.jpg" width="1600" height="805" loading="lazy" alt="Grid of mobile banking screens"></div><figcaption class="caption">Mobile app · Screen set</figcaption></figure>
+        <figure><div class="shot"><img src="img/oro-2.jpg" width="1600" height="1600" loading="lazy" alt="Oro welcome and account screens"></div><figcaption class="caption">Oro · Welcome and accounts</figcaption></figure>
+        <figure><div class="shot"><img src="img/oro-3.jpg" width="1600" height="1600" loading="lazy" alt="Oro savings and pension insights"></div><figcaption class="caption">Oro · Savings insights</figcaption></figure>      </div>
     </div>
   </section>
   <div class="next"><a class="link" href="#work">← All work</a><span><span class="label">Next</span> <a class="link" href="#storyous">Storyous</a></span></div>
@@ -735,7 +744,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
       <div class="rows">
         <div class="row"><span>Role</span><span class="value">First designer, then a small team</span></div>
         <div class="row"><span>Years</span><span class="value">2014–2016</span></div>
-        <div class="row"><span>Platform</span><span class="value">Tablet POS · web · iOS · Android</span></div>
+        <div class="row"><span>Platform</span><span class="value">Tablet POS · Web · iOS · Android</span></div>
         <div class="row"><span>Customers</span><span class="value">2,000+ restaurants and cafés</span></div>
         <div class="row"><span>Team</span><span class="value">Mid-size team</span></div>
       </div>
@@ -848,7 +857,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     <div class="m">
       <div class="rows">
         <div class="row"><span>Role</span><span class="value">Brand and UI designer</span></div>
-        <div class="row"><span>Scope</span><span class="value">Brand · logotype · website · app</span></div>
+        <div class="row"><span>Scope</span><span class="value">Brand · Logotype · Website · App</span></div>
         <div class="row"><span>Markets</span><span class="value">Czech Republic · Slovakia</span></div>
         <div class="row"><span>Also</span><span class="value">AXA health insurance booking</span></div>
       </div>
@@ -936,8 +945,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
     <div class="c">
       <div class="gal">
-        <figure class="wide"><div class="shot"><img src="img/yes-screens.jpg" width="1600" height="664" loading="lazy" alt="Set of YesPojištění web pages"></div><figcaption class="caption">Website · page set</figcaption></figure>
-        <figure class="wide"><div class="shot"><img src="img/axa-2.jpg" width="1600" height="1200" loading="lazy" alt="AXA booking flow on a laptop"></div><figcaption class="caption">AXA · booking flow</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/yes-screens.jpg" width="1600" height="664" loading="lazy" alt="Set of YesPojištění web pages"></div><figcaption class="caption">Website · Page set</figcaption></figure>
+        <figure class="wide"><div class="shot"><img src="img/axa-2.jpg" width="1600" height="1200" loading="lazy" alt="AXA booking flow on a laptop"></div><figcaption class="caption">AXA · Booking flow</figcaption></figure>
       </div>
     </div>
   </section>
