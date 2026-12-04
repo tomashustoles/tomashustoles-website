@@ -269,6 +269,11 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
   .stage .hero-me{top:auto;bottom:170px}
   .bar nav a[href="#apps"],.bar nav a[href="#visual"],.bar nav a[href="#photography"]{display:none}
 }
+
+/* home 3D: three stacked columns so wide and tall tiles keep their own shape */
+.t3{display:block;columns:3;column-gap:16px}
+.t3 figure{break-inside:avoid;margin:0 0 16px}
+@media (max-width:900px){.t3{columns:2}.t3 figure:nth-child(n+5){display:none}}
 </style>
 </head>
 <body>
@@ -421,10 +426,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     <p class="muted">Light and shape studies. Some became Posttters posters and phone wallpapers.</p>
     <div class="tiles t3">
       <figure class="tile43"><video width="960" height="720" src="media/red-ball.mp4" poster="img/poster-red-ball.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a red ball"></video></figure>
-      <figure class="tile43"><img src="img/3d-wallpaper4.jpg" width="646" height="1400" loading="lazy" alt="Render of a floating disc above black stairs"></figure>
-      <figure class="tile43"><video width="960" height="720" src="media/blue-spheres.mp4" poster="img/poster-blue-spheres.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a cluster of blue spheres"></video></figure>
       <figure class="tile34"><video src="media/3d/06.mp4" poster="img/ph/3d/v06.jpg" width="800" height="599" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a white classical statue in a blue space"></video></figure>
-      <figure class="tile34"><video width="960" height="720" src="media/stairs.mp4" poster="img/poster-stairs.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of shapes on a staircase"></video></figure>
+      <figure class="tile34"><img src="img/3d-wallpaper4.jpg" width="646" height="1400" loading="lazy" alt="Render of a floating disc above black stairs"></figure>
+      <figure class="tile43"><video width="960" height="720" src="media/stairs.mp4" poster="img/poster-stairs.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of shapes on a staircase"></video></figure>
+      <figure class="tile43"><video width="960" height="720" src="media/blue-spheres.mp4" poster="img/poster-blue-spheres.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated render of a cluster of blue spheres"></video></figure>
       <figure class="tile34"><img src="img/3d-bauhaus-p.jpg" width="1400" height="1050" loading="lazy" alt="Render of a Bauhaus composition with a blue letter P and a yellow arch"></figure>
     </div>
 
