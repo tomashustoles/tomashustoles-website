@@ -267,11 +267,16 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 
+/* hero: portrait in front of the two-line name */
+.nm-a{display:flex;align-items:center;gap:.08em;margin-left:-.12em;font-size:clamp(52px,7.4vw,104px)}
+.nm-a .face{display:block;height:1.95em;width:auto;max-width:none;flex:none}
+.stage .hero-me{display:none}
+
 /* phone: no local time, portrait card with the facts panel below, short nav */
 @media (max-width:560px){
   .meta .m-hide{display:none}
-  .stage{height:470px}
-  .stage .hero-me{top:auto;bottom:170px}
+  .stage{height:auto;padding:16px}
+  .stage .panel{position:relative;left:auto;bottom:auto;width:100%}
   .bar nav a[href="#apps"],.bar nav a[href="#visual"],.bar nav a[href="#photography"]{display:none}
 }
 
@@ -300,7 +305,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
   <section class="grid cover">
     <div class="cover-words">
       <span class="label">Portfolio · 2026</span>
-      <h1 class="name">Tomáš<br>Hustoles</h1>
+      <h1 class="name nm-a"><img class="face" src="img/me.png" width="720" height="720" alt="Portrait of Tomáš Hustoles"><span>Tomáš<br>Hustoles</span></h1>
       <p class="claim">Product, UI and brand designer. <span>I design banking and insurance software at SAP Fioneer.</span></p>
       <div class="meta">
         <div><span class="label">Currently</span><span class="value">SAP Fioneer</span></div>
