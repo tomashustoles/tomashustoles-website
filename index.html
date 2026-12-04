@@ -145,7 +145,7 @@ figcaption{margin-top:8px}
 .also{grid-column:1/-1}
 /* apps: a stacked deck that fans out into the row on hover */
 @media (hover:hover) and (min-width:561px){
-  .apps .app{position:relative;z-index:calc(10 - var(--i));transform:translateX(calc((-100% - 16px) * var(--i) + 18px * var(--i)));transition:transform .3s ease-out}
+  .apps .app{position:relative;z-index:calc(1 + var(--i));transform:translateX(calc((-100% - 16px) * var(--i) + 18px * var(--i)));transition:transform .3s ease-out}
   .apps .app b,.apps .app .caption{opacity:0;transition:opacity .2s ease-out}
   .apps:hover .app,.apps:focus-within .app{transform:none}
   .apps:hover .app b,.apps:hover .app .caption,.apps:focus-within .app b,.apps:focus-within .app .caption{opacity:1}
