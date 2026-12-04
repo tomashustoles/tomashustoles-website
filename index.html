@@ -7,7 +7,7 @@
 <meta property="og:description" content="Product, UI and brand designer at SAP Fioneer. Berlin · Prague · Paris.">
 <meta property="og:image" content="img/fioneer-cover.jpg">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D7261E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Inter,Helvetica,Arial,sans-serif' font-size='29' font-weight='700' letter-spacing='-1' fill='%23fff'%3ETH%3C/text%3E%3C/svg%3E">
 <title>Tomáš Hustoles</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Tomáš Hustoles, product, UI and brand designer at SAP Fioneer. Prague, Berlin, Paris.">
@@ -168,7 +168,9 @@ figcaption{margin-top:8px}
 .contact{padding-block:64px 32px}
 .contact-in{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:center}
 .contact .l{grid-column:1/8;display:flex;flex-direction:column;gap:24px;min-width:0}
-.contact .r{grid-column:9/13;min-width:0}
+.contact .r{grid-column:9/13;min-width:0;display:flex;flex-direction:column;gap:8px}
+.contact-me{margin:0 0 0 -6%;width:86%;max-width:340px}
+.contact-me img{width:100%;height:auto;display:block}
 .email{font-size:clamp(28px,5vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.03em;word-break:break-all;user-select:all}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .toast{font-size:13px;color:var(--ink-2);min-height:16px}
@@ -232,6 +234,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 @media (max-width:900px){
   .cover-words,.stage,.proj .shot,.proj .txt,.about-l,.about-r,.contact .l,.contact .r,.cs-cover .w,.cs-cover .m,.cs > .k,.cs > .c{grid-column:1/-1}
   .stage{height:380px}
+  .contact-me{width:min(260px,70%)}
   .apps{grid-template-columns:repeat(3,1fr)}
   .princ,.prob{grid-template-columns:1fr}
   .meta{grid-template-columns:repeat(2,auto)}
@@ -492,7 +495,6 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     <a href="#cs-problem"><span class="bullet">3</span>Problem</a>
     <a href="#cs-process"><span class="bullet">4</span>Process</a>
     <a href="#cs-outcome"><span class="bullet">5</span>Outcome</a>
-    <a href="#cs-visuals"><span class="bullet">6</span>Visuals</a>
   </nav>
 
   <section class="grid cs" id="cs-context">
@@ -542,6 +544,13 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <h3 class="heading">Fiori standard first, custom only where the domain needs it.</h3>
         <p>Screens start from standard Fiori floorplans and controls. A custom pattern goes in only when a standard one can't carry the task. <span class="ph">[ADD EXAMPLE]</span></p>
         <div class="tr"><span class="label">Trade-off</span><span>Less visual freedom per product. In return the apps behave like the SAP apps users already know, and upgrades stay cheap. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="gal">
+          <figure class="wide"><div class="shot"><img src="img/cas-hero.jpg" width="1600" height="900" loading="lazy" alt="Dashboard with days until closing, open tasks and reconciliation"></div><figcaption class="caption">Cloud Accounting Subledger · accounting dashboard</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/cas-accounting.jpg" width="1600" height="900" loading="lazy" alt="Accounting dashboard with incorrect transactions by category"></div><figcaption class="caption">Cloud Accounting Subledger · variance to prior posting</figcaption></figure>
+          <figure><div class="shot"><img src="img/cas-core.jpg" width="1600" height="1600" loading="lazy" alt="Days until closing, asset changes and open tasks"></div><figcaption class="caption">Cloud Accounting Subledger · closing overview</figcaption></figure>
+          <figure><div class="shot"><img src="img/cas-posting.jpg" width="1600" height="1600" loading="lazy" alt="Posting view with document, subledger and ledger details"></div><figcaption class="caption">Cloud Accounting Subledger · posting view</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/cas-monitor.jpg" width="1600" height="1600" loading="lazy" alt="Monitoring of processes, authorisations and SLA risk jobs"></div><figcaption class="caption">Cloud Accounting Subledger · monitoring</figcaption></figure>
+        </div>
       </div>
 
       <div class="dec">
@@ -549,6 +558,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <h3 class="heading">Carry SAP GUI behaviour across first, then improve it.</h3>
         <p>For dialogs such as measurement bases in real estate management, I kept the functions of the SAP GUI original, worked them out in a separate working file, then brought them into the main user-flow file.</p>
         <div class="tr"><span class="label">Trade-off</span><span>Slower to modernise. Expert users keep the model they already know, and nothing they depend on gets lost in the move. <span class="ph">[CONFIRM]</span></span></div>
+        <div class="gal">
+          <figure class="wide"><div class="shot"><img src="img/eh-hero.jpg" width="1600" height="900" loading="lazy" alt="Latest propositions, product updates, training and revenue"></div><figcaption class="caption">Engagement Hub · overview</figcaption></figure>
+          <figure class="wide"><div class="shot"><img src="img/eh-how.jpg" width="1600" height="1192" loading="lazy" alt="Diagram connecting distribution channels, propositions manager and core insurance"></div><figcaption class="caption">Engagement Hub · how it works</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-prop.jpg" width="1600" height="1600" loading="lazy" alt="Plan options and coverage choices for a travel insurance proposition"></div><figcaption class="caption">Engagement Hub · building a proposition</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-integrations.jpg" width="1600" height="1600" loading="lazy" alt="API standard and integration method options"></div><figcaption class="caption">Engagement Hub · integrations</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-analytics.jpg" width="1600" height="1600" loading="lazy" alt="Sales revenue by quarter and gross revenue versus cost"></div><figcaption class="caption">Engagement Hub · analytics</figcaption></figure>
+          <figure><div class="shot"><img src="img/eh-library.jpg" width="1600" height="1600" loading="lazy" alt="Product cards with filters for line of business, country and category"></div><figcaption class="caption">Engagement Hub · products library</figcaption></figure>
+        </div>
       </div>
 
       <div class="dec">
@@ -577,25 +594,6 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <div class="row"><span>Website</span><span class="value"><a class="link" href="https://www.sapfioneer.com" target="_blank" rel="noopener">sapfioneer.com</a> live on the new system</span></div>
         <div class="row"><span>Impact</span><span class="value"><span class="ph">[ADD METRIC]</span></span></div>
         <div class="row"><span>Feedback</span><span class="value"><span class="ph">[ADD QUOTE from a PM or stakeholder]</span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="grid cs" id="cs-visuals">
-    <div class="k"><span class="bullet">6</span><h2 class="label">Visuals</h2></div>
-    <div class="c">
-      <div class="gal">
-        <figure class="wide"><div class="shot"><img src="img/cas-hero.jpg" width="1600" height="900" loading="lazy" alt="Dashboard with days until closing, open tasks and reconciliation"></div><figcaption class="caption">Cloud Accounting Subledger · accounting dashboard</figcaption></figure>
-        <figure class="wide"><div class="shot"><img src="img/cas-accounting.jpg" width="1600" height="900" loading="lazy" alt="Accounting dashboard with incorrect transactions by category"></div><figcaption class="caption">Cloud Accounting Subledger · variance to prior posting</figcaption></figure>
-        <figure><div class="shot"><img src="img/cas-core.jpg" width="1600" height="1600" loading="lazy" alt="Days until closing, asset changes and open tasks"></div><figcaption class="caption">Cloud Accounting Subledger · closing overview</figcaption></figure>
-        <figure><div class="shot"><img src="img/cas-posting.jpg" width="1600" height="1600" loading="lazy" alt="Posting view with document, subledger and ledger details"></div><figcaption class="caption">Cloud Accounting Subledger · posting view</figcaption></figure>
-        <figure class="wide"><div class="shot"><img src="img/cas-monitor.jpg" width="1600" height="1600" loading="lazy" alt="Monitoring of processes, authorisations and SLA risk jobs"></div><figcaption class="caption">Cloud Accounting Subledger · monitoring</figcaption></figure>
-        <figure class="wide"><div class="shot"><img src="img/eh-hero.jpg" width="1600" height="900" loading="lazy" alt="Latest propositions, product updates, training and revenue"></div><figcaption class="caption">Engagement Hub · overview</figcaption></figure>
-        <figure class="wide"><div class="shot"><img src="img/eh-how.jpg" width="1600" height="1192" loading="lazy" alt="Diagram connecting distribution channels, propositions manager and core insurance"></div><figcaption class="caption">Engagement Hub · how it works</figcaption></figure>
-        <figure><div class="shot"><img src="img/eh-prop.jpg" width="1600" height="1600" loading="lazy" alt="Plan options and coverage choices for a travel insurance proposition"></div><figcaption class="caption">Engagement Hub · building a proposition</figcaption></figure>
-        <figure><div class="shot"><img src="img/eh-integrations.jpg" width="1600" height="1600" loading="lazy" alt="API standard and integration method options"></div><figcaption class="caption">Engagement Hub · integrations</figcaption></figure>
-        <figure><div class="shot"><img src="img/eh-analytics.jpg" width="1600" height="1600" loading="lazy" alt="Sales revenue by quarter and gross revenue versus cost"></div><figcaption class="caption">Engagement Hub · analytics</figcaption></figure>
-        <figure><div class="shot"><img src="img/eh-library.jpg" width="1600" height="1600" loading="lazy" alt="Product cards with filters for line of business, country and category"></div><figcaption class="caption">Engagement Hub · products library</figcaption></figure>
       </div>
       <p class="caption">Product screens © SAP Fioneer.</p>
     </div>
@@ -2208,6 +2206,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <p class="toast" id="toast" aria-live="polite"></p>
       </div>
       <div class="r">
+        <figure class="contact-me"><img src="img/me.png" width="720" height="720" loading="lazy" alt="Portrait of Tomáš Hustoles"></figure>
         <div class="rows">
           <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/tomashustoles/" target="_blank" rel="noopener">tomashustoles</a></div>
           <div class="row"><span>CV</span><a href="files/tomas-hustoles-cv.pdf" class="dlcv" download="tomas-hustoles-cv.pdf">Download PDF</a></div>
