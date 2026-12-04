@@ -143,6 +143,13 @@ figcaption{margin-top:8px}
 .app b{font-size:17px;line-height:22px}
 .app:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .also{grid-column:1/-1}
+/* apps: a stacked deck that fans out into the row on hover */
+@media (hover:hover) and (min-width:561px){
+  .apps .app{position:relative;z-index:calc(10 - var(--i));transform:translateX(calc((-100% - 16px) * var(--i) + 18px * var(--i)));transition:transform .3s ease-out}
+  .apps .app b,.apps .app .caption{opacity:0;transition:opacity .2s ease-out}
+  .apps:hover .app,.apps:focus-within .app{transform:none}
+  .apps:hover .app b,.apps:hover .app .caption,.apps:focus-within .app b,.apps:focus-within .app .caption{opacity:1}
+}
 
 /* photography and 3D */
 .sub{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
@@ -168,9 +175,7 @@ figcaption{margin-top:8px}
 .contact{padding-block:64px 32px}
 .contact-in{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:center}
 .contact .l{grid-column:1/8;display:flex;flex-direction:column;gap:24px;min-width:0}
-.contact .r{grid-column:9/13;min-width:0;display:flex;flex-direction:column;gap:8px}
-.contact-me{margin:0 0 0 -6%;width:86%;max-width:340px}
-.contact-me img{width:100%;height:auto;display:block}
+.contact .r{grid-column:9/13;min-width:0}
 .email{font-size:clamp(28px,5vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.03em;word-break:break-all;user-select:all}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .toast{font-size:13px;color:var(--ink-2);min-height:16px}
@@ -234,7 +239,6 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 @media (max-width:900px){
   .cover-words,.stage,.proj .shot,.proj .txt,.about-l,.about-r,.contact .l,.contact .r,.cs-cover .w,.cs-cover .m,.cs > .k,.cs > .c{grid-column:1/-1}
   .stage{height:380px}
-  .contact-me{width:min(260px,70%)}
   .apps{grid-template-columns:repeat(3,1fr)}
   .princ,.prob{grid-template-columns:1fr}
   .meta{grid-template-columns:repeat(2,auto)}
@@ -390,15 +394,15 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
   <section class="section" id="apps">
     <div class="sh"><h2 class="label">Apps I design and ship</h2><span class="caption">iOS · App Store · under my own name</span></div>
     <div class="apps">
-      <a class="app" href="https://apps.apple.com/us/app/focusdots-pomodoro-blocker/id6759938697" target="_blank" rel="noopener"><img src="img/app-focusdots.jpg" width="72" height="72" alt=""><b>FocusDots</b><span class="caption">Pomodoro blocker</span></a>
-      <a class="app" href="https://apps.apple.com/us/app/mona-art-paint-identifier/id6759001559" target="_blank" rel="noopener"><img src="img/app-mona.jpg" width="72" height="72" alt=""><b>Mona</b><span class="caption">Art and painting identifier</span></a>
-      <a class="app" href="https://apps.apple.com/us/app/whatthebug-insect-identifier/id6759799374" target="_blank" rel="noopener"><img src="img/app-whatthebug.jpg" width="72" height="72" alt=""><b>WhatTheBug</b><span class="caption">Insect identifier</span></a>
-      <a class="app" href="https://apps.apple.com/us/app/deficit-today-calorie-tracker/id6790009240" target="_blank" rel="noopener"><img src="img/app-deficit.jpg" width="72" height="72" alt=""><b>Deficit.today</b><span class="caption">Calorie tracker</span></a>
-      <a class="app" href="https://apps.apple.com/us/app/ohayo-morning-briefing/id6829345243" target="_blank" rel="noopener"><img src="img/app-ohayo.jpg" width="72" height="72" alt=""><b>Ohayo</b><span class="caption">Morning briefing</span></a>
+      <a class="app" style="--i:0" href="https://apps.apple.com/us/app/focusdots-pomodoro-blocker/id6759938697" target="_blank" rel="noopener"><img src="img/app-focusdots.jpg" width="72" height="72" alt=""><b>FocusDots</b><span class="caption">Pomodoro blocker</span></a>
+      <a class="app" style="--i:1" href="https://apps.apple.com/us/app/mona-art-paint-identifier/id6759001559" target="_blank" rel="noopener"><img src="img/app-mona.jpg" width="72" height="72" alt=""><b>Mona</b><span class="caption">Art and painting identifier</span></a>
+      <a class="app" style="--i:2" href="https://apps.apple.com/us/app/whatthebug-insect-identifier/id6759799374" target="_blank" rel="noopener"><img src="img/app-whatthebug.jpg" width="72" height="72" alt=""><b>WhatTheBug</b><span class="caption">Insect identifier</span></a>
+      <a class="app" style="--i:3" href="https://apps.apple.com/us/app/deficit-today-calorie-tracker/id6790009240" target="_blank" rel="noopener"><img src="img/app-deficit.jpg" width="72" height="72" alt=""><b>Deficit.today</b><span class="caption">Calorie tracker</span></a>
+      <a class="app" style="--i:4" href="https://apps.apple.com/us/app/ohayo-morning-briefing/id6829345243" target="_blank" rel="noopener"><img src="img/app-ohayo.jpg" width="72" height="72" alt=""><b>Ohayo</b><span class="caption">Morning briefing</span></a>
     </div>
     <div class="rows also">
       <div class="row"><a href="https://randommockups.com" target="_blank" rel="noopener">randommockups.com</a><span class="muted">AI mockup generator for websites and SaaS</span></div>
-      <div class="row"><a href="https://www.framer.com/marketplace/" target="_blank" rel="noopener">Framer templates</a><span class="muted">9 templates on the Framer Marketplace</span></div>
+      <div class="row"><a href="https://www.framer.com/@tomas-hustoles/" target="_blank" rel="noopener">Framer templates</a><span class="muted">9 templates on the Framer Marketplace</span></div>
     </div>
   </section>
 
@@ -2171,10 +2175,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
       <figure><video width="800" height="600" src="media/3d/03.mp4" poster="img/ph/3d/v03.jpg" muted loop playsinline preload="none" aria-label="3D animation 3"></video></figure>
       <figure><img src="img/ph/3d/03.jpg" width="553" height="1200" loading="lazy" alt="3D render 3"></figure>
       <figure><video width="800" height="599" src="media/3d/04.mp4" poster="img/ph/3d/v04.jpg" muted loop playsinline preload="none" aria-label="3D animation 4"></video></figure>
-      <figure><img src="img/ph/3d/04.jpg" width="553" height="1200" loading="lazy" alt="3D render 4"></figure>
+      <figure><img src="img/ph/3d/05.jpg" width="553" height="1200" loading="lazy" alt="3D render 5"></figure>
       <figure><video width="800" height="600" src="media/3d/05.mp4" poster="img/ph/3d/v05.jpg" muted loop playsinline preload="none" aria-label="3D animation 5"></video></figure>
       <figure><video width="800" height="600" src="media/3d/10.mp4" poster="img/ph/3d/v10.jpg" muted loop playsinline preload="none" aria-label="3D animation 10"></video></figure>
-      <figure><img src="img/ph/3d/05.jpg" width="553" height="1200" loading="lazy" alt="3D render 5"></figure>
+      <figure><img src="img/ph/3d/04.jpg" width="553" height="1200" loading="lazy" alt="3D render 4"></figure>
       <figure><video width="800" height="599" src="media/3d/06.mp4" poster="img/ph/3d/v06.jpg" muted loop playsinline preload="none" aria-label="3D animation 6"></video></figure>
       <figure><img src="img/ph/3d/06.jpg" width="553" height="1200" loading="lazy" alt="3D render 6"></figure>
       <figure><img src="img/ph/3d/07.jpg" width="553" height="1200" loading="lazy" alt="3D render 7"></figure>
@@ -2200,7 +2204,6 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
         <p class="toast" id="toast" aria-live="polite"></p>
       </div>
       <div class="r">
-        <figure class="contact-me"><img src="img/me.png" width="720" height="720" loading="lazy" alt="Portrait of Tomáš Hustoles"></figure>
         <div class="rows">
           <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/tomashustoles/" target="_blank" rel="noopener">tomashustoles</a></div>
           <div class="row"><span>CV</span><a href="files/tomas-hustoles-cv.pdf" class="dlcv" download="tomas-hustoles-cv.pdf">Download PDF</a></div>
