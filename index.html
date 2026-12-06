@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Consent mode: nothing is stored until the visitor says yes -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+try{if(localStorage.getItem('th-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -287,6 +291,15 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 .t3{display:block;columns:3;column-gap:16px}
 .t3 figure{break-inside:avoid;margin:0 0 16px}
 @media (max-width:900px){.t3{columns:2}.t3 figure:nth-child(n+5){display:none}}
+/* cookie consent: one-line glass pill, bottom left */
+.ck{position:fixed;left:16px;bottom:16px;z-index:60;max-width:calc(100% - 32px);border-radius:9999px;padding:6px 6px 6px 18px;display:none;align-items:center;gap:12px;font-size:13px;line-height:16px}
+.ck.on{display:flex}
+.ck span{color:var(--ink-2)}
+.ck button{font:inherit;font-weight:600;border:0;border-radius:9999px;padding:8px 14px;cursor:pointer;background:transparent;color:var(--ink-2)}
+.ck button:hover{color:var(--ink)}
+.ck button.ok{background:var(--ink);color:var(--bg)}
+.ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ck-link:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2242,7 +2255,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     </div>
     <footer>
       <span class="caption">Tomáš Hustoles · Berlin · Prague · Paris</span>
-      <span class="caption">© 2026 · Built on the TH Design System</span>
+      <span class="caption">© 2026 · Built on the TH Design System · <button class="ck-link" type="button" data-ck-open>Cookie settings</button></span>
     </footer>
   </div>
 </section>
@@ -2338,6 +2351,25 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
     queueSync();
   }
 
+})();
+</script>
+<div class="ck glass" id="ck" role="dialog" aria-label="Cookies"><span>Analytics cookies?</span><button class="ok" type="button" data-ck="granted">OK</button><button type="button" data-ck="denied">No</button></div>
+<script>
+(function(){
+  var box=document.getElementById('ck'),saved=null;
+  try{saved=localStorage.getItem('th-consent')}catch(e){}
+  if(!saved)box.classList.add('on');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ck]');
+    if(b){
+      var v=b.getAttribute('data-ck');
+      try{localStorage.setItem('th-consent',v)}catch(e){}
+      gtag('consent','update',{analytics_storage:v});
+      dataLayer.push({event:'consent_update',analytics_consent:v});
+      box.classList.remove('on');return;
+    }
+    if(e.target.closest('[data-ck-open]'))box.classList.add('on');
+  });
 })();
 </script>
 </body>
