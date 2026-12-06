@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MR5ZGM8N');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Tomáš Hustoles · Product, UI and brand designer">
@@ -283,6 +290,9 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MR5ZGM8N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="bar">
   <div class="wrap">
     <div class="bar-in glass">
@@ -2296,6 +2306,9 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;display:flex;jus
       current=v;
       var t=views[v].getAttribute('data-title');
       document.title=t?t+' · Tomáš Hustoles':'Tomáš Hustoles';
+      // analytics: each in-page view change counts as a page view (the first load is GTM's own)
+      if(route.seen){(window.dataLayer=window.dataLayer||[]).push({event:'virtual_pageview',page_path:'/'+(v==='home'?'':v),page_location:location.href,page_title:document.title})}
+      route.seen=true;
     }
     if(!h||views[h]){window.scrollTo(0,0);return}
     if(el){requestAnimationFrame(function(){el.scrollIntoView()})}
